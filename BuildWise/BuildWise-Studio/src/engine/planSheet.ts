@@ -38,8 +38,10 @@ export function drawPlanSheet(ctx: Ctx, view3d: CanvasImageSource, scene: Scene,
 
   const b = sheetBounds(scene.rooms);
   const w = b.x1 - b.x0, d = b.z1 - b.z0;
-  const s = Math.min((half - 240) / w, (H - 340) / d); // pixels per metre
-  const ox = half + (half - w * s) / 2 + 20, oy = (H - d * s) / 2 + 40;
+  const tags = openingSchedule(scene.walls);
+  const tableH = tags.rows.length ? (tags.rows.length + 1) * ROW_H + 30 : 0; // room for the doors/windows table
+  const s = Math.min((half - 240) / w, (H - 340 - tableH) / d); // pixels per metre
+  const ox = half + (half - w * s) / 2 + 20, oy = (H - tableH - d * s) / 2 + 40;
   const X = (x: number) => ox + (x - b.x0) * s;
   const Y = (z: number) => oy + (z - b.z0) * s;
 
@@ -48,7 +50,7 @@ export function drawPlanSheet(ctx: Ctx, view3d: CanvasImageSource, scene: Scene,
   for (const r of scene.rooms) {
     drawFloor(ctx, englishName(r.name), X(r.centerX - r.length / 2), Y(r.centerZ - r.width / 2), r.length * s, r.width * s);
   }
-  for (const o of scene.objects) if (!o.hidden && o.position.y < 1.2) drawObject(ctx, o, X(o.position.x), Y(o.position.z), s);
+  for (const o of scene.objects) if (!o.hidden && o.position.y < 1.2 && o.position.x >= b.x0 && o.position.x <= b.x1 && o.position.z >= b.z0 && o.position.z <= b.z1) drawObject(ctx, o, X(o.position.x), Y(o.position.z), s);
 
   ctx.strokeStyle = '#030303';
   ctx.lineCap = 'square';
@@ -60,11 +62,79 @@ export function drawPlanSheet(ctx: Ctx, view3d: CanvasImageSource, scene: Scene,
   ctx.lineCap = 'butt';
   for (const wall of scene.walls) for (const o of wall.openings) drawOpening(ctx, wall, o, X, Y, s);
 
+  // each name stays in its room, moved just enough to sit on clear floor
+  const furniture: Box[] = [], solid: Box[] = [];
+  for (const o of scene.objects) {
+    if (o.hidden || o.position.y >= 1.2) continue;
+    const fw = o.baseDimensions.width * o.scale.x, fd = o.baseDimensions.depth * o.scale.z;
+    const a = (o.rotation.y * Math.PI) / 180, c = Math.abs(Math.cos(a)), n = Math.abs(Math.sin(a));
+    const hx = ((fw * c + fd * n) / 2) * s, hy = ((fw * n + fd * c) / 2) * s;
+    const box = { x0: X(o.position.x) - hx, x1: X(o.position.x) + hx, y0: Y(o.position.z) - hy, y1: Y(o.position.z) + hy };
+    furniture.push(box);
+    if (!/rug|carpet|سجاد/i.test(`${o.modelKey ?? ''} ${o.name}`)) solid.push(box); // text reads fine on a rug
+  }
+  const names: Box[] = [];
   for (const r of scene.rooms) {
-    const size = `(${r.length.toFixed(2)}m x ${r.width.toFixed(2)}m)`;
-    const max = r.length * s - 16;
-    label(ctx, englishName(r.name), X(r.centerX), Y(r.centerZ) - 15, `700 ${r.length * s < 200 ? 19 : 27}px ${FONT}`, max);
-    label(ctx, size, X(r.centerX), Y(r.centerZ) + 19, `${r.length * s < 200 ? 17 : 23}px ${FONT}`, max);
+    const name = englishName(r.name), size = `(${r.length.toFixed(2)}m x ${r.width.toFixed(2)}m)`;
+    const max = r.length * s - 20;
+    // smaller text or two lines, never squeezed letters
+    let px = 23, lines = [name];
+    const widest = () => { ctx.font = `700 ${px}px ${FONT}`; return Math.max(...lines.map((l) => ctx.measureText(l).width)); };
+    while (px > 19 && widest() > max) px--;
+    const words = name.split(' ');
+    if (widest() > max && words.length > 1) {
+      const cut = Math.ceil(words.length / 2);
+      lines = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
+    }
+    while (px > 16 && widest() > max) px--;
+    const w2 = Math.min(max, Math.max(widest(), (px - 4) * size.length * 0.52)) / 2;
+    const step = px + 4, h = step * (lines.length + 1);
+    const roomTop = Y(r.centerZ - r.width / 2) + 14, roomBottom = Y(r.centerZ + r.width / 2) - 14;
+    const midX = X(r.centerX), midY = Y(r.centerZ);
+    const slackX = Math.max(0, max / 2 - w2), slackY = Math.max(0, (roomBottom - roomTop - h) / 2);
+    let best = { x: midX, y: midY, cost: Infinity };
+    for (let i = -6; i <= 6; i++) for (let j = -3; j <= 3; j++) {
+      const x = midX + (slackX * j) / 3, y = midY + (slackY * i) / 6;
+      const area = solid.reduce((sum, f) => sum + Math.max(0, Math.min(x + w2, f.x1) - Math.max(x - w2, f.x0))
+        * Math.max(0, Math.min(y + h / 2, f.y1) - Math.max(y - h / 2, f.y0)), 0);
+      const cost = area + Math.hypot(x - midX, y - midY) * 4;
+      if (cost < best.cost) best = { x, y, cost };
+    }
+    const first = best.y - h / 2 + step / 2;
+    lines.forEach((l, i) => label(ctx, l, best.x, first + i * step, `700 ${px}px ${FONT}`, undefined, false));
+    label(ctx, size, best.x, first + lines.length * step, `400 ${px - 3}px ${FONT}`, max, false);
+    names.push({ x0: best.x - w2, x1: best.x + w2, y0: best.y - h / 2, y1: best.y + h / 2 });
+  }
+
+  // the width of every door and window, in the clearest spot: away from names, other codes and furniture
+  const placed: Box[] = [];
+  const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
+  for (const { wall, o } of tags.marks) {
+    const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z, len = Math.hypot(dx, dz);
+    const ux = dx / len, uz = dz / len;
+    const x = wall.start.x + ux * o.offset, z = wall.start.z + uz * o.offset;
+    const inward = -uz * (cx - x) + ux * (cz - z) >= 0 ? 1 : -1;
+    const along = (o.width * s) / 2;
+    let best = { px: 0, py: 0, cost: Infinity };
+    for (const side of [inward, -inward]) for (const away of [22, 44]) for (const slide of [0, -along, along, -along - 34, along + 34]) {
+      const px = X(x) + ux * slide - uz * side * away, py = Y(z) + uz * slide + ux * side * away;
+      const hw = Math.abs(uz) > 0.7 ? 11 : 24, hh = Math.abs(uz) > 0.7 ? 24 : 11; // upright beside side walls
+      const tag = { x0: px - hw, x1: px + hw, y0: py - hh, y1: py + hh };
+      const outside = px < X(b.x0) || px > X(b.x1) || py < Y(b.z0) || py > Y(b.z1);
+      const cost = names.filter((n) => hits(tag, n)).length * 100 + placed.filter((n) => hits(tag, n)).length * 100
+        + furniture.filter((n) => hits(tag, n)).length * 10 + (outside ? 25 : 0)
+        + Math.abs(slide) / 100 + (away - 22) / 50 + (side === inward ? 0 : 1);
+      if (cost < best.cost) best = { px, py, cost };
+    }
+    const { px, py } = best;
+    const upright = Math.abs(uz) > 0.7;
+    const hw = upright ? 11 : 24, hh = upright ? 24 : 11;
+    placed.push({ x0: px - hw, x1: px + hw, y0: py - hh, y1: py + hh });
+    ctx.save();
+    ctx.translate(px, py);
+    if (upright) ctx.rotate(-Math.PI / 2);
+    label(ctx, o.width.toFixed(2), 0, 0, `400 19px ${FONT}`);
+    ctx.restore();
   }
 
   // overall dimensions
@@ -82,14 +152,82 @@ export function drawPlanSheet(ctx: Ctx, view3d: CanvasImageSource, scene: Scene,
   label(ctx, `${d.toFixed(2)} m`, 0, 0, `600 30px ${FONT}`);
   ctx.restore();
 
+  drawSchedule(ctx, tags.rows, H - 105 - (tableH - 30));
   label(ctx, title, half + half / 2, H - 60, `700 36px ${FONT}`, half - 100);
   ctx.restore();
 }
 
-/** Smooth flat floors in the reference picture's colours: beige in wet rooms and passages, wood colour elsewhere. */
+const ROW_H = 30;
+
+interface Box { x0: number; x1: number; y0: number; y1: number }
+const hits = (a: Box, b: Box) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+
+interface Row { code: string; kind: string; width: number; height: number; sill: number; count: number }
+
+/** Openings of the same kind and size share a code: ب = door, ش = window. */
+function openingSchedule(walls: WallEntity[]) {
+  const rows: Row[] = [], marks: { wall: WallEntity; o: WallOpening; code: string }[] = [];
+  const seen: [number, number][] = [];
+  for (const wall of walls) {
+    const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z, len = Math.hypot(dx, dz);
+    if (len < 0.01) continue;
+    for (const o of wall.openings) {
+      // two rooms can each have their own wall on the same line: count that opening once
+      const x = wall.start.x + (dx / len) * o.offset, z = wall.start.z + (dz / len) * o.offset;
+      if (seen.some(([a, c]) => Math.hypot(a - x, c - z) < 0.3)) continue;
+      seen.push([x, z]);
+      const kind = o.type === 'window' ? 'شباك' : 'باب';
+      const sill = o.type === 'window' ? o.sillHeight : 0;
+      let row = rows.find((r) => r.kind === kind && r.width.toFixed(2) === o.width.toFixed(2)
+        && r.height.toFixed(2) === o.height.toFixed(2) && r.sill.toFixed(2) === sill.toFixed(2));
+      if (!row) {
+        const code = `${kind === 'شباك' ? 'ش' : 'ب'}${rows.filter((r) => r.kind === kind).length + 1}`;
+        row = { code, kind, width: o.width, height: o.height, sill, count: 0 };
+        rows.push(row);
+      }
+      row.count++;
+      marks.push({ wall, o, code: row.code });
+    }
+  }
+  rows.sort((a, b) => a.code.localeCompare(b.code, 'ar'));
+  return { rows, marks };
+}
+
+/** Right-to-left table of sizes (metres) under the plan. */
+function drawSchedule(ctx: Ctx, rows: Row[], top: number) {
+  if (!rows.length) return;
+  const widths = [150, 170, 170, 230, 110];
+  const table = [['النوع', 'العرض (م)', 'الارتفاع (م)', 'الجلسة عن الأرض (م)', 'العدد'],
+    ...rows.map((r) => [r.kind, r.width.toFixed(2), r.height.toFixed(2), r.kind === 'شباك' ? r.sill.toFixed(2) : '-', String(r.count)])];
+  const right = SHEET.half + (SHEET.half + widths.reduce((a, b) => a + b, 0)) / 2;
+  table.forEach((cells, i) => {
+    let x = right;
+    cells.forEach((text, j) => {
+      x -= widths[j];
+      ctx.fillStyle = i ? '#ffffff' : '#EDE8DF';
+      ctx.fillRect(x, top + i * ROW_H, widths[j], ROW_H);
+      ctx.strokeStyle = '#1C1A18';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x, top + i * ROW_H, widths[j], ROW_H);
+      label(ctx, text, x + widths[j] / 2, top + i * ROW_H + ROW_H / 2 + 1, `${i ? 400 : 700} 20px ${FONT}`, widths[j] - 10);
+    });
+  });
+}
+
+/** Plain satin floors, no lines: warm wood colour in dry rooms, pale in wet rooms and passages, with a soft shine. */
 function drawFloor(ctx: Ctx, type: string, x: number, y: number, w: number, h: number) {
-  ctx.fillStyle = /BATHROOM|WC/.test(type) ? '#D3CDBB' : /KITCHEN|ENTRANCE|CORRIDOR/.test(type) ? '#E3DAC7' : '#C39669';
+  const tiled = /BATHROOM|WC|KITCHEN|ENTRANCE|CORRIDOR/.test(type);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.fillStyle = tiled ? '#E8E0D1' : '#B9824F';
   ctx.fillRect(x, y, w, h);
+  const shine = ctx.createLinearGradient(x, y, x + w, y + h);
+  for (const [at, a] of [[0, 0.04], [0.32, 0.22], [0.5, 0.02], [0.72, 0.13], [1, 0]]) shine.addColorStop(at, `rgba(255,248,232,${a})`);
+  ctx.fillStyle = shine;
+  ctx.fillRect(x, y, w, h);
+  ctx.restore();
 }
 
 /** Uncovered cells that can't be reached from outside the house. */
@@ -124,7 +262,7 @@ function line(ctx: Ctx, x0: number, y0: number, x1: number, y1: number) {
   ctx.stroke();
 }
 
-function label(ctx: Ctx, text: string, x: number, y: number, font: string, max?: number) {
+function label(ctx: Ctx, text: string, x: number, y: number, font: string, max?: number, halo = true) {
   ctx.font = font;
   ctx.direction = /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';
   ctx.textAlign = 'center';
@@ -132,7 +270,7 @@ function label(ctx: Ctx, text: string, x: number, y: number, font: string, max?:
   ctx.lineJoin = 'round';
   ctx.lineWidth = 7;
   ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-  ctx.strokeText(text, x, y, max);
+  if (halo) ctx.strokeText(text, x, y, max);
   ctx.fillStyle = '#14100A';
   ctx.fillText(text, x, y, max);
 }

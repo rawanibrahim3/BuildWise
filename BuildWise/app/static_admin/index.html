@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BuildWise Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/dashboard/base.css">
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="brand" href="/admin/" aria-label="BuildWise admin">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 38.5 20 20 38.5 1.5 20Z" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M20 12 28 20 20 28 12 20Z" fill="#fff"/></svg>
+    BUILDWISE <span class="tag dark" style="margin-left:6px">Admin</span>
+  </a>
+  <div class="bar-right" style="margin-left:auto">
+    <a class="btn plain ghost" href="/dashboard/">Back to dashboard</a>
+  </div>
+</header>
+<div id="gate" hidden>
+  <div class="panel" style="margin-top:34px;max-width:520px">
+    <h3>Admin access</h3>
+    <p class="small">This page opens by itself on the computer running the server. From any other computer, enter the admin key (BUILDWISE_ADMIN_KEY).</p>
+    <form id="gateForm" class="searchrow" style="margin-top:14px">
+      <input id="adminKey" type="password" placeholder="Admin key" autocomplete="off" aria-label="Admin key">
+      <button class="btn plain" type="submit">Unlock</button>
+    </form>
+    <p class="small" id="gateMsg" role="alert"></p>
+  </div>
+</div>
+<section id="insights" class="ix" style="margin-top:34px">
+  <div class="section-head">
+    <h2>Usage &amp; insights</h2>
+    <div class="ix-bar">
+      <div class="seg" role="group" aria-label="Time range" id="ixRange">
+        <button type="button" data-days="7" aria-pressed="false">7 days</button>
+        <button type="button" data-days="30" aria-pressed="true">30 days</button>
+        <button type="button" data-days="90" aria-pressed="false">90 days</button>
+        <button type="button" data-days="0" aria-pressed="false">All</button>
+      </div>
+      <label class="opt2" id="ixDemoWrap" hidden><input type="checkbox" id="ixDemo" checked> Include demo data</label>
+      <div class="seg" role="group" aria-label="Report language" id="ixLang">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+      </div>
+      <button class="mini" type="button" id="ixRefresh" style="margin:0">Refresh</button>
+    </div>
+  </div>
+  <div id="ixBanner"></div>
+  <div id="ixBody"><div class="notice">Loading insights…</div></div>
+</section>
+
+<p class="foot-link"><a href="/dashboard/">Dashboard</a> · <a href="/docs">API documentation</a></p>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="admin.js"></script>
+<script src="/dashboard/insights.js"></script>
+<script src="admin-start.js"></script>
+</body>
+</html>

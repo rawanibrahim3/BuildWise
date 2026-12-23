@@ -1,0 +1,33 @@
+﻿id,severity,table,check,violations,total,note
+I-property-pk,info,property,primary key unique & non-null,0,50000,
+I-project-pk,info,project,primary key unique & non-null,0,10000,
+I-quote-pk,info,quote,primary key unique & non-null,0,130236,
+I-requirement-pk,info,requirement,primary key unique & non-null,0,65118,
+I-phase-pk,info,phase,primary key unique & non-null,0,80000,
+I-task-pk,info,task,primary key unique & non-null,0,240000,
+I-fk-quotes->requirements,info,quotes->requirements,foreign key resolves,0,130236,
+I-fk-quotes->suppliers,info,quotes->suppliers,foreign key resolves,0,130236,
+I-fk-phases->projects,info,phases->projects,foreign key resolves,0,80000,
+I-fk-tasks->phases,info,tasks->phases,foreign key resolves,0,240000,
+I-fk-investments->properties,info,investments->properties,foreign key resolves,0,20000,
+I-fk-cashflows->investments,info,cashflows->investments,foreign key resolves,0,60000,
+Q1,high,properties_with_project_links,property is linked to >1 project,200,3500,see data_production/project_property_links_validated.csv
+Q1b,high,project_property_links,'project site' link to a non-land property,1001,1150,
+Q1c,high,project_property_links,'project site' area outside 0.5-2x project land area,1023,1150,
+Q2,high,investment_cashflows,NOI excludes other_expenses_egp,59136,60000,NOI overstated by other_expenses; corrected column in data_production
+Q3,medium,budget_line_items,variance_egp not reproducible from planned/committed/actual,49998,50000,no tested formula matches; do not use for decisions
+Q4a,high,projects/phases,project 'planned' (مخطط) but has started phases,2549,2549,
+Q4b,high,projects/phases,project 'completed' (مكتمل) but not all phases completed,2546,2546,
+Q5,medium,project_tasks,task not_started with actual_duration_days>0,60040,60267,
+Q6a,high,requirements vs budget,sum of requirement lines > 1.5x budget materials_cost,5468,10000,"mean ratio 4.4x, max 66.9x"
+Q6b,high,material_requirements,single line > 100 million EGP,967,65118,
+Q7,high,supplier_material_catalog,stock_status 'unknown' (synthetic relationship repair),129806,149806,stock cannot be verified for these quoted supplier-material pairs
+Q8a,high,supplier_quotes,quote not 'available' (expired or pending),86817,130236,pending=43403 expired=43414
+Q8b,high,supplier_quotes,AVAILABLE quote from supplier outside its service radius (capital-to-capital),30476,43419,
+Q8c,medium,supplier_quotes,AVAILABLE quote for a catalog out_of_stock pair,10,43419,
+Q9,high,decision_alternatives,selected alternative is 'not_feasible',1599,5000,
+Q10a,medium,properties,land (أرض) with building_age_years>0,5950,6112,
+Q10b,medium,property_extended,title_deed available=yes but legal_status missing_document,8398,50000,
+Q11,info,phases,75% of phases have zero delay (median-based statistics are degenerate),59990,80000,
+OK-yield,info,investments,gross yield == annual rent / (price+renovation) (<0.01pt),0,20000,0 violations: formula verified
+OK-risk,info,risks,risk_score == probability x impact weight (rounding tolerance),0,20000,verified

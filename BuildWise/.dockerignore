@@ -1,0 +1,14 @@
+.git
+**/__pycache__
+*.pyc
+*.db
+.env
+live_refresh.log
+data_production/live
+.env.*
+!.env.example
+!.env.mock.example
+.pytest_cache
+tests
+reports
+*.zip

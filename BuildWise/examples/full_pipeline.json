@@ -1,0 +1,14 @@
+{
+  "project_id": "BW-DEMO-001",
+  "include_report": true,
+  "cost_assumptions": {"finishing_per_m2_egp": 4000, "mep_pct": 15, "permits_pct": 3, "financed_share_pct": 0},
+  "tasks": [
+    {"task_type": "property",   "payload": {"location": "New Cairo, Egypt", "project_type": "residential", "land_area_m2": 600, "floors": 5}},
+    {"task_type": "investment", "depends_on": ["property"]},
+    {"task_type": "planning",   "depends_on": ["property"]},
+    {"task_type": "workforce",  "depends_on": ["planning"]},
+    {"task_type": "material",   "depends_on": ["planning"]},
+    {"task_type": "budget",     "depends_on": ["planning", "workforce", "material"]},
+    {"task_type": "risk",       "depends_on": ["planning", "budget"]}
+  ]
+}

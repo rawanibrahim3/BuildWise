@@ -1,0 +1,2966 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "proj_villa_atelier",
+      "name": "Atelier Courtyard Residence",
+      "description": "Open-plan living lounge and travertine dining kitchen suite with panoramic glazing, French doors, and curated contemporary furniture.",
+      "roomCount": 2,
+      "wallCount": 5,
+      "objectCount": 19,
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z",
+      "thumbnailAccent": "#C89236",
+      "scene": {
+        "schemaVersion": "1.0.0",
+        "engine": "BuildWise3DEngine",
+        "units": "meters",
+        "projectId": "proj_villa_atelier",
+        "projectName": "Atelier Courtyard Residence",
+        "description": "Open-plan living lounge and travertine dining kitchen suite with panoramic glazing, French doors, and curated contemporary furniture.",
+        "updatedAt": "2026-12-21T15:13:00.365Z",
+        "rooms": [
+          {
+            "id": "room_living",
+            "name": "Living Lounge",
+            "centerX": -2,
+            "centerZ": 0,
+            "length": 6.4,
+            "width": 5.2,
+            "wallHeight": 3,
+            "wallThickness": 0.22,
+            "floorMaterial": {
+              "id": "mat_wood_herringbone",
+              "name": "Herringbone Oak",
+              "category": "wood",
+              "color": "#AD8860",
+              "roughness": 0.46,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "wood_herringbone"
+            },
+            "ceilingMaterial": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#F2F0EC",
+              "roughness": 0.92,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "showCeiling": false,
+            "wallIds": [
+              "wall_ext_north_living",
+              "wall_ext_west_living",
+              "wall_int_partition"
+            ]
+          },
+          {
+            "id": "room_dining",
+            "name": "Dining & Kitchen",
+            "centerX": 3.6,
+            "centerZ": 0,
+            "length": 4.8,
+            "width": 5.2,
+            "wallHeight": 3,
+            "wallThickness": 0.22,
+            "floorMaterial": {
+              "id": "mat_stone_travertine",
+              "name": "Roman Travertine",
+              "category": "stone",
+              "color": "#CFC4B2",
+              "roughness": 0.68,
+              "metalness": 0,
+              "normalScale": 0.65,
+              "displacementScale": 0.006,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "travertine"
+            },
+            "ceilingMaterial": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#F2F0EC",
+              "roughness": 0.92,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "showCeiling": false,
+            "wallIds": [
+              "wall_ext_north_dining",
+              "wall_ext_east_dining",
+              "wall_int_partition"
+            ]
+          }
+        ],
+        "walls": [
+          {
+            "id": "wall_ext_north_living",
+            "name": "Living North Facade",
+            "roomId": "room_living",
+            "start": {
+              "x": -5.2,
+              "z": -2.6
+            },
+            "end": {
+              "x": 1.2,
+              "z": -2.6
+            },
+            "height": 3,
+            "thickness": 0.22,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": [
+              {
+                "id": "open_living_panoramic",
+                "wallId": "wall_ext_north_living",
+                "type": "window",
+                "style": "panoramic_fixed",
+                "offset": 3.2,
+                "width": 3.6,
+                "height": 2.35,
+                "sillHeight": 0.35,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_glass_clear",
+                  "name": "Clear Architectural Glass",
+                  "category": "glass",
+                  "color": "#DCE9EC",
+                  "roughness": 0.04,
+                  "metalness": 0.05,
+                  "normalScale": 0,
+                  "displacementScale": 0,
+                  "transmission": 0.92,
+                  "ior": 1.52,
+                  "opacity": 0.32,
+                  "tileScale": 1,
+                  "texturePattern": "solid"
+                },
+                "label": "Panoramic Garden Window"
+              }
+            ]
+          },
+          {
+            "id": "wall_ext_north_dining",
+            "name": "Kitchen North Facade",
+            "roomId": "room_dining",
+            "start": {
+              "x": 1.2,
+              "z": -2.6
+            },
+            "end": {
+              "x": 6,
+              "z": -2.6
+            },
+            "height": 3,
+            "thickness": 0.22,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": [
+              {
+                "id": "open_kitchen_window",
+                "wallId": "wall_ext_north_dining",
+                "type": "window",
+                "style": "casement",
+                "offset": 2.4,
+                "width": 1.8,
+                "height": 1.35,
+                "sillHeight": 1.05,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_glass_clear",
+                  "name": "Clear Architectural Glass",
+                  "category": "glass",
+                  "color": "#DCE9EC",
+                  "roughness": 0.04,
+                  "metalness": 0.05,
+                  "normalScale": 0,
+                  "displacementScale": 0,
+                  "transmission": 0.92,
+                  "ior": 1.52,
+                  "opacity": 0.32,
+                  "tileScale": 1,
+                  "texturePattern": "solid"
+                },
+                "label": "Kitchen Casement Window"
+              }
+            ]
+          },
+          {
+            "id": "wall_ext_west_living",
+            "name": "Living West Gallery Wall",
+            "roomId": "room_living",
+            "start": {
+              "x": -5.2,
+              "z": 2.6
+            },
+            "end": {
+              "x": -5.2,
+              "z": -2.6
+            },
+            "height": 3,
+            "thickness": 0.22,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": [
+              {
+                "id": "open_patio_french",
+                "wallId": "wall_ext_west_living",
+                "type": "door",
+                "style": "double_french",
+                "offset": 2.6,
+                "width": 1.8,
+                "height": 2.4,
+                "sillHeight": 0,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_glass_clear",
+                  "name": "Clear Architectural Glass",
+                  "category": "glass",
+                  "color": "#DCE9EC",
+                  "roughness": 0.04,
+                  "metalness": 0.05,
+                  "normalScale": 0,
+                  "displacementScale": 0,
+                  "transmission": 0.92,
+                  "ior": 1.52,
+                  "opacity": 0.32,
+                  "tileScale": 1,
+                  "texturePattern": "solid"
+                },
+                "swingAngle": 22,
+                "label": "Terrace French Doors"
+              }
+            ]
+          },
+          {
+            "id": "wall_ext_east_dining",
+            "name": "Dining East Wall",
+            "roomId": "room_dining",
+            "start": {
+              "x": 6,
+              "z": -2.6
+            },
+            "end": {
+              "x": 6,
+              "z": 2.6
+            },
+            "height": 3,
+            "thickness": 0.22,
+            "material": {
+              "id": "mat_stone_travertine",
+              "name": "Roman Travertine",
+              "category": "stone",
+              "color": "#CFC4B2",
+              "roughness": 0.68,
+              "metalness": 0,
+              "normalScale": 0.65,
+              "displacementScale": 0.006,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "travertine"
+            },
+            "openings": [
+              {
+                "id": "open_entry_door",
+                "wallId": "wall_ext_east_dining",
+                "type": "door",
+                "style": "single_panel",
+                "offset": 3.9,
+                "width": 0.96,
+                "height": 2.25,
+                "sillHeight": 0,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_wood_walnut",
+                  "name": "American Walnut",
+                  "category": "wood",
+                  "color": "#5C4030",
+                  "roughness": 0.42,
+                  "metalness": 0,
+                  "normalScale": 0.6,
+                  "displacementScale": 0.003,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 0.8,
+                  "texturePattern": "wood_plank"
+                },
+                "swingAngle": 18,
+                "label": "Entry Timber Door"
+              }
+            ]
+          },
+          {
+            "id": "wall_int_partition",
+            "name": "Living–Dining Partition",
+            "roomId": "room_living",
+            "start": {
+              "x": 1.2,
+              "z": -2.6
+            },
+            "end": {
+              "x": 1.2,
+              "z": 2.6
+            },
+            "height": 3,
+            "thickness": 0.16,
+            "isPartition": true,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#E3DED6",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": [
+              {
+                "id": "open_interior_portal",
+                "wallId": "wall_int_partition",
+                "type": "door",
+                "style": "glass_pivot",
+                "offset": 2.7,
+                "width": 2.1,
+                "height": 2.45,
+                "sillHeight": 0,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_glass_clear",
+                  "name": "Clear Architectural Glass",
+                  "category": "glass",
+                  "color": "#DCE9EC",
+                  "roughness": 0.04,
+                  "metalness": 0.05,
+                  "normalScale": 0,
+                  "displacementScale": 0,
+                  "transmission": 0.92,
+                  "ior": 1.52,
+                  "opacity": 0.32,
+                  "tileScale": 1,
+                  "texturePattern": "solid"
+                },
+                "swingAngle": 0,
+                "label": "Open Glass Portal"
+              }
+            ]
+          }
+        ],
+        "columns": [
+          {
+            "id": "col_architectural_01",
+            "name": "Travertine Column",
+            "shape": "circular",
+            "position": {
+              "x": 1.2,
+              "y": 0,
+              "z": 2.35
+            },
+            "width": 0.34,
+            "depth": 0.34,
+            "height": 3,
+            "material": {
+              "id": "mat_stone_travertine",
+              "name": "Roman Travertine",
+              "category": "stone",
+              "color": "#CFC4B2",
+              "roughness": 0.68,
+              "metalness": 0,
+              "normalScale": 0.65,
+              "displacementScale": 0.006,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "travertine"
+            }
+          }
+        ],
+        "objects": [
+          {
+            "id": "obj_rug_living",
+            "name": "Living Area Wool Rug",
+            "category": "decor",
+            "sourceType": "procedural",
+            "modelKey": "decor_area_rug",
+            "position": {
+              "x": -2.05,
+              "y": 0.005,
+              "z": 0.1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1.15,
+              "y": 1,
+              "z": 1.1
+            },
+            "baseDimensions": {
+              "width": 3.2,
+              "depth": 2.4,
+              "height": 0.02
+            },
+            "primaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            },
+            "secondaryMaterial": {
+              "id": "mat_paint_mineral_grey",
+              "name": "Mineral Slate Paint",
+              "category": "paint",
+              "color": "#7D848D",
+              "roughness": 0.78,
+              "metalness": 0,
+              "normalScale": 0.2,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "solid"
+            }
+          },
+          {
+            "id": "obj_sofa_main",
+            "name": "L-Shape Sectional Sofa",
+            "category": "sofas",
+            "sourceType": "procedural",
+            "modelKey": "sofa_sectional",
+            "position": {
+              "x": -2.25,
+              "y": 0,
+              "z": -0.75
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 2.95,
+              "depth": 1.75,
+              "height": 0.78
+            },
+            "primaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            },
+            "secondaryMaterial": {
+              "id": "mat_wood_walnut",
+              "name": "American Walnut",
+              "category": "wood",
+              "color": "#5C4030",
+              "roughness": 0.42,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.8,
+              "texturePattern": "wood_plank"
+            },
+            "accentMaterial": {
+              "id": "mat_fabric_charcoal",
+              "name": "Woven Charcoal Fabric",
+              "category": "fabric",
+              "color": "#3F444B",
+              "roughness": 0.92,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            }
+          },
+          {
+            "id": "obj_coffee_table",
+            "name": "Travertine Coffee Table",
+            "category": "tables",
+            "sourceType": "procedural",
+            "modelKey": "table_coffee_travertine",
+            "position": {
+              "x": -1.85,
+              "y": 0,
+              "z": 0.6
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 1.35,
+              "depth": 0.75,
+              "height": 0.36
+            },
+            "primaryMaterial": {
+              "id": "mat_stone_travertine",
+              "name": "Roman Travertine",
+              "category": "stone",
+              "color": "#CFC4B2",
+              "roughness": 0.68,
+              "metalness": 0,
+              "normalScale": 0.65,
+              "displacementScale": 0.006,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "travertine"
+            },
+            "secondaryMaterial": {
+              "id": "mat_stone_travertine",
+              "name": "Roman Travertine",
+              "category": "stone",
+              "color": "#CFC4B2",
+              "roughness": 0.68,
+              "metalness": 0,
+              "normalScale": 0.65,
+              "displacementScale": 0.006,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "travertine"
+            }
+          },
+          {
+            "id": "obj_vase_trio",
+            "name": "Travertine Vase Trio",
+            "category": "decor",
+            "sourceType": "procedural",
+            "modelKey": "decor_vase_trio",
+            "position": {
+              "x": -1.78,
+              "y": 0.36,
+              "z": 0.56
+            },
+            "rotation": {
+              "x": 0,
+              "y": 18,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.44,
+              "depth": 0.24,
+              "height": 0.34
+            },
+            "primaryMaterial": {
+              "id": "mat_stone_travertine",
+              "name": "Roman Travertine",
+              "category": "stone",
+              "color": "#CFC4B2",
+              "roughness": 0.68,
+              "metalness": 0,
+              "normalScale": 0.65,
+              "displacementScale": 0.006,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.6,
+              "texturePattern": "travertine"
+            },
+            "secondaryMaterial": {
+              "id": "mat_ceramic_porcelain",
+              "name": "Porcelain Tile Matte",
+              "category": "ceramic",
+              "color": "#CFD1D3",
+              "roughness": 0.34,
+              "metalness": 0,
+              "normalScale": 0.4,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.85,
+              "texturePattern": "ceramic_tile"
+            },
+            "accentMaterial": {
+              "id": "mat_wood_walnut",
+              "name": "American Walnut",
+              "category": "wood",
+              "color": "#5C4030",
+              "roughness": 0.42,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.8,
+              "texturePattern": "wood_plank"
+            }
+          },
+          {
+            "id": "obj_lounge_chair",
+            "name": "Cognac Lounge Chair",
+            "category": "chairs",
+            "sourceType": "procedural",
+            "modelKey": "chair_lounge",
+            "position": {
+              "x": -3.85,
+              "y": 0,
+              "z": 0.95
+            },
+            "rotation": {
+              "x": 0,
+              "y": 52,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.78,
+              "depth": 0.82,
+              "height": 0.74
+            },
+            "primaryMaterial": {
+              "id": "mat_leather_cognac",
+              "name": "Cognac Saddle Leather",
+              "category": "leather",
+              "color": "#8D5533",
+              "roughness": 0.44,
+              "metalness": 0,
+              "normalScale": 0.45,
+              "displacementScale": 0.002,
+              "transmission": 0,
+              "ior": 1.46,
+              "opacity": 1,
+              "tileScale": 1.4,
+              "texturePattern": "leather_grain"
+            },
+            "secondaryMaterial": {
+              "id": "mat_wood_walnut",
+              "name": "American Walnut",
+              "category": "wood",
+              "color": "#5C4030",
+              "roughness": 0.42,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.8,
+              "texturePattern": "wood_plank"
+            }
+          },
+          {
+            "id": "obj_side_table",
+            "name": "Carrara Side Table",
+            "category": "tables",
+            "sourceType": "procedural",
+            "modelKey": "table_side_round",
+            "position": {
+              "x": -0.35,
+              "y": 0,
+              "z": -0.85
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.48,
+              "depth": 0.48,
+              "height": 0.52
+            },
+            "primaryMaterial": {
+              "id": "mat_marble_carrara",
+              "name": "Carrara Marble",
+              "category": "marble",
+              "color": "#E7E6E3",
+              "roughness": 0.16,
+              "metalness": 0.02,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.54,
+              "opacity": 1,
+              "tileScale": 0.55,
+              "texturePattern": "marble_carrara"
+            },
+            "secondaryMaterial": {
+              "id": "mat_metal_brass",
+              "name": "Brushed Brass",
+              "category": "metal",
+              "color": "#C7A052",
+              "roughness": 0.28,
+              "metalness": 0.94,
+              "normalScale": 0.3,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            }
+          },
+          {
+            "id": "obj_arc_lamp",
+            "name": "Brass Arc Floor Lamp",
+            "category": "lighting",
+            "sourceType": "procedural",
+            "modelKey": "light_floor_arc",
+            "position": {
+              "x": -4.25,
+              "y": 0,
+              "z": -1.4
+            },
+            "rotation": {
+              "x": 0,
+              "y": -38,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 1.15,
+              "depth": 0.42,
+              "height": 1.88
+            },
+            "primaryMaterial": {
+              "id": "mat_metal_brass",
+              "name": "Brushed Brass",
+              "category": "metal",
+              "color": "#C7A052",
+              "roughness": 0.28,
+              "metalness": 0.94,
+              "normalScale": 0.3,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            },
+            "secondaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            },
+            "accentMaterial": {
+              "id": "mat_marble_carrara",
+              "name": "Carrara Marble",
+              "category": "marble",
+              "color": "#E7E6E3",
+              "roughness": 0.16,
+              "metalness": 0.02,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.54,
+              "opacity": 1,
+              "tileScale": 0.55,
+              "texturePattern": "marble_carrara"
+            }
+          },
+          {
+            "id": "obj_credenza",
+            "name": "Walnut Media Credenza",
+            "category": "storage",
+            "sourceType": "procedural",
+            "modelKey": "storage_credenza",
+            "position": {
+              "x": 0.85,
+              "y": 0,
+              "z": -1.1
+            },
+            "rotation": {
+              "x": 0,
+              "y": -90,
+              "z": 0
+            },
+            "scale": {
+              "x": 0.82,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 2.1,
+              "depth": 0.48,
+              "height": 0.66
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_walnut",
+              "name": "American Walnut",
+              "category": "wood",
+              "color": "#5C4030",
+              "roughness": 0.42,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.8,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_marble_carrara",
+              "name": "Carrara Marble",
+              "category": "marble",
+              "color": "#E7E6E3",
+              "roughness": 0.16,
+              "metalness": 0.02,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.54,
+              "opacity": 1,
+              "tileScale": 0.55,
+              "texturePattern": "marble_carrara"
+            },
+            "accentMaterial": {
+              "id": "mat_metal_blackened_steel",
+              "name": "Blackened Steel",
+              "category": "metal",
+              "color": "#25282D",
+              "roughness": 0.38,
+              "metalness": 0.9,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            }
+          },
+          {
+            "id": "obj_curtains_north",
+            "name": "Living Sheer Linen Drapery",
+            "category": "curtains",
+            "sourceType": "procedural",
+            "modelKey": "curtain_drapery",
+            "position": {
+              "x": -2,
+              "y": 0,
+              "z": -2.32
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1.5,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 2.6,
+              "depth": 0.16,
+              "height": 2.75
+            },
+            "primaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            },
+            "secondaryMaterial": {
+              "id": "mat_metal_brass",
+              "name": "Brushed Brass",
+              "category": "metal",
+              "color": "#C7A052",
+              "roughness": 0.28,
+              "metalness": 0.94,
+              "normalScale": 0.3,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            }
+          },
+          {
+            "id": "obj_plant_corner",
+            "name": "Fiddle-Leaf Fig Tree",
+            "category": "plants",
+            "sourceType": "procedural",
+            "modelKey": "plant_fiddle_leaf",
+            "position": {
+              "x": 0.45,
+              "y": 0,
+              "z": 1.85
+            },
+            "rotation": {
+              "x": 0,
+              "y": 25,
+              "z": 0
+            },
+            "scale": {
+              "x": 1.08,
+              "y": 1.08,
+              "z": 1.08
+            },
+            "baseDimensions": {
+              "width": 0.72,
+              "depth": 0.72,
+              "height": 1.55
+            },
+            "primaryMaterial": {
+              "id": "mat_ceramic_porcelain",
+              "name": "Porcelain Tile Matte",
+              "category": "ceramic",
+              "color": "#CFD1D3",
+              "roughness": 0.34,
+              "metalness": 0,
+              "normalScale": 0.4,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.52,
+              "opacity": 1,
+              "tileScale": 0.85,
+              "texturePattern": "ceramic_tile"
+            },
+            "secondaryMaterial": {
+              "id": "mat_wood_walnut",
+              "name": "American Walnut",
+              "category": "wood",
+              "color": "#5C4030",
+              "roughness": 0.42,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.8,
+              "texturePattern": "wood_plank"
+            }
+          },
+          {
+            "id": "obj_mirror_living",
+            "name": "Arched Brass Floor Mirror",
+            "category": "mirrors",
+            "sourceType": "procedural",
+            "modelKey": "mirror_arched_brass",
+            "position": {
+              "x": -4.98,
+              "y": 0,
+              "z": 1.95
+            },
+            "rotation": {
+              "x": 0,
+              "y": 90,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.92,
+              "depth": 0.08,
+              "height": 2
+            },
+            "primaryMaterial": {
+              "id": "mat_metal_brass",
+              "name": "Brushed Brass",
+              "category": "metal",
+              "color": "#C7A052",
+              "roughness": 0.28,
+              "metalness": 0.94,
+              "normalScale": 0.3,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            },
+            "secondaryMaterial": {
+              "id": "mat_metal_blackened_steel",
+              "name": "Blackened Steel",
+              "category": "metal",
+              "color": "#25282D",
+              "roughness": 0.38,
+              "metalness": 0.9,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            }
+          },
+          {
+            "id": "obj_art_east",
+            "name": "Relief Plaster Artwork",
+            "category": "decor",
+            "sourceType": "procedural",
+            "modelKey": "decor_wall_art",
+            "position": {
+              "x": 5.83,
+              "y": 1.65,
+              "z": -0.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": -90,
+              "z": 0
+            },
+            "scale": {
+              "x": 1.1,
+              "y": 1.1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 1.4,
+              "depth": 0.06,
+              "height": 1
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "accentMaterial": {
+              "id": "mat_paint_mineral_grey",
+              "name": "Mineral Slate Paint",
+              "category": "paint",
+              "color": "#7D848D",
+              "roughness": 0.78,
+              "metalness": 0,
+              "normalScale": 0.2,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "solid"
+            }
+          },
+          {
+            "id": "obj_kitchen_run",
+            "name": "Walnut & Carrara Kitchen Run",
+            "category": "kitchen",
+            "sourceType": "procedural",
+            "modelKey": "kitchen_cabinet_run",
+            "position": {
+              "x": 3.6,
+              "y": 0,
+              "z": -2.1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1.25,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 2.6,
+              "depth": 0.7,
+              "height": 0.92
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_walnut",
+              "name": "American Walnut",
+              "category": "wood",
+              "color": "#5C4030",
+              "roughness": 0.42,
+              "metalness": 0,
+              "normalScale": 0.6,
+              "displacementScale": 0.003,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.8,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_marble_carrara",
+              "name": "Carrara Marble",
+              "category": "marble",
+              "color": "#E7E6E3",
+              "roughness": 0.16,
+              "metalness": 0.02,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.54,
+              "opacity": 1,
+              "tileScale": 0.55,
+              "texturePattern": "marble_carrara"
+            },
+            "accentMaterial": {
+              "id": "mat_metal_brass",
+              "name": "Brushed Brass",
+              "category": "metal",
+              "color": "#C7A052",
+              "roughness": 0.28,
+              "metalness": 0.94,
+              "normalScale": 0.3,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            }
+          },
+          {
+            "id": "obj_dining_table",
+            "name": "European Oak Dining Table",
+            "category": "tables",
+            "sourceType": "procedural",
+            "modelKey": "table_dining_oak",
+            "position": {
+              "x": 3.55,
+              "y": 0,
+              "z": 0.45
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 2.2,
+              "depth": 1,
+              "height": 0.75
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_metal_blackened_steel",
+              "name": "Blackened Steel",
+              "category": "metal",
+              "color": "#25282D",
+              "roughness": 0.38,
+              "metalness": 0.9,
+              "normalScale": 0.25,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            }
+          },
+          {
+            "id": "obj_dining_chair_1",
+            "name": "Dining Chair North A",
+            "category": "chairs",
+            "sourceType": "procedural",
+            "modelKey": "chair_dining",
+            "position": {
+              "x": 2.95,
+              "y": 0,
+              "z": -0.22
+            },
+            "rotation": {
+              "x": 0,
+              "y": 8,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.54,
+              "depth": 0.54,
+              "height": 0.79
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            }
+          },
+          {
+            "id": "obj_dining_chair_2",
+            "name": "Dining Chair North B",
+            "category": "chairs",
+            "sourceType": "procedural",
+            "modelKey": "chair_dining",
+            "position": {
+              "x": 4.15,
+              "y": 0,
+              "z": -0.22
+            },
+            "rotation": {
+              "x": 0,
+              "y": -6,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.54,
+              "depth": 0.54,
+              "height": 0.79
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            }
+          },
+          {
+            "id": "obj_dining_chair_3",
+            "name": "Dining Chair South A",
+            "category": "chairs",
+            "sourceType": "procedural",
+            "modelKey": "chair_dining",
+            "position": {
+              "x": 2.95,
+              "y": 0,
+              "z": 1.12
+            },
+            "rotation": {
+              "x": 0,
+              "y": 174,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.54,
+              "depth": 0.54,
+              "height": 0.79
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            }
+          },
+          {
+            "id": "obj_dining_chair_4",
+            "name": "Dining Chair South B",
+            "category": "chairs",
+            "sourceType": "procedural",
+            "modelKey": "chair_dining",
+            "position": {
+              "x": 4.15,
+              "y": 0,
+              "z": 1.12
+            },
+            "rotation": {
+              "x": 0,
+              "y": -172,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 0.54,
+              "depth": 0.54,
+              "height": 0.79
+            },
+            "primaryMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "secondaryMaterial": {
+              "id": "mat_fabric_boucle",
+              "name": "Bouclé Oat Linen",
+              "category": "fabric",
+              "color": "#DDD5C9",
+              "roughness": 0.94,
+              "metalness": 0,
+              "normalScale": 0.75,
+              "displacementScale": 0.005,
+              "transmission": 0,
+              "ior": 1.4,
+              "opacity": 1,
+              "tileScale": 1.8,
+              "texturePattern": "linen_fabric"
+            }
+          },
+          {
+            "id": "obj_pendant_dining",
+            "name": "Linear Brass Pendant",
+            "category": "lighting",
+            "sourceType": "procedural",
+            "modelKey": "light_pendant_brass",
+            "position": {
+              "x": 3.55,
+              "y": 2.1,
+              "z": 0.45
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "baseDimensions": {
+              "width": 1.35,
+              "depth": 0.24,
+              "height": 0.78
+            },
+            "primaryMaterial": {
+              "id": "mat_metal_brass",
+              "name": "Brushed Brass",
+              "category": "metal",
+              "color": "#C7A052",
+              "roughness": 0.28,
+              "metalness": 0.94,
+              "normalScale": 0.3,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 1.5,
+              "texturePattern": "brushed_metal"
+            },
+            "secondaryMaterial": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            }
+          }
+        ],
+        "lighting": {
+          "preset": "daylight",
+          "sunAzimuth": 138,
+          "sunElevation": 42,
+          "sunIntensity": 2.6,
+          "ambientIntensity": 0.65,
+          "hdriPreset": "sky_clear",
+          "exposure": 1.12,
+          "whiteBalance": 5600,
+          "fogEnabled": true,
+          "interiorLights": [
+            {
+              "id": "lgt_living_softbox",
+              "name": "Living Ceiling Softbox",
+              "type": "area",
+              "position": {
+                "x": -2,
+                "y": 2.85,
+                "z": 0
+              },
+              "target": {
+                "x": -2,
+                "y": 0,
+                "z": 0
+              },
+              "intensity": 18,
+              "colorTemperature": 4000,
+              "width": 2.4,
+              "height": 1.6,
+              "enabled": true
+            },
+            {
+              "id": "lgt_dining_pendant",
+              "name": "Dining Pendant Warm Glow",
+              "type": "point",
+              "position": {
+                "x": 3.55,
+                "y": 1.98,
+                "z": 0.45
+              },
+              "intensity": 12,
+              "colorTemperature": 2900,
+              "enabled": true
+            }
+          ]
+        },
+        "camera": {
+          "position": {
+            "x": -6.5,
+            "y": 5.2,
+            "z": 8.8
+          },
+          "target": {
+            "x": 0.2,
+            "y": 0.9,
+            "z": -0.2
+          },
+          "focalLength": 32
+        },
+        "cameraPresets": [
+          {
+            "id": "cam_hero",
+            "name": "Architectural Hero",
+            "position": {
+              "x": -6.5,
+              "y": 5.2,
+              "z": 8.8
+            },
+            "target": {
+              "x": 0.2,
+              "y": 0.9,
+              "z": -0.2
+            },
+            "focalLength": 32
+          },
+          {
+            "id": "cam_living_eye",
+            "name": "Living Eye-Level",
+            "position": {
+              "x": -4.5,
+              "y": 1.55,
+              "z": 2.2
+            },
+            "target": {
+              "x": -1.6,
+              "y": 1,
+              "z": -0.8
+            },
+            "focalLength": 24
+          },
+          {
+            "id": "cam_dining_eye",
+            "name": "Dining Perspective",
+            "position": {
+              "x": 1.85,
+              "y": 1.6,
+              "z": 2.35
+            },
+            "target": {
+              "x": 3.8,
+              "y": 0.95,
+              "z": -0.85
+            },
+            "focalLength": 28
+          },
+          {
+            "id": "cam_plan",
+            "name": "Top Plan View",
+            "position": {
+              "x": 0.4,
+              "y": 14.5,
+              "z": 0.2
+            },
+            "target": {
+              "x": 0.4,
+              "y": 0,
+              "z": 0
+            },
+            "focalLength": 38
+          }
+        ],
+        "renderSettings": {
+          "width": 1920,
+          "height": 1080,
+          "samples": 256,
+          "denoiser": "OPENIMAGEDENOISE",
+          "colorManagement": "AgX",
+          "look": "AgX - Medium High Contrast",
+          "maxBounces": 8,
+          "useGpu": true,
+          "exposureEV": 0,
+          "whiteBalanceKelvin": 5600
+        }
+      }
+    },
+    {
+      "id": "proj_minimal_loft",
+      "name": "Minimalist Concrete Loft",
+      "description": "Clean architectural concrete shell ready for custom room partitioning and glazing.",
+      "roomCount": 1,
+      "wallCount": 4,
+      "objectCount": 0,
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z",
+      "thumbnailAccent": "#64748B",
+      "scene": {
+        "schemaVersion": "1.0.0",
+        "engine": "BuildWise3DEngine",
+        "units": "meters",
+        "projectId": "proj_minimal_loft",
+        "projectName": "Minimalist Concrete Loft",
+        "description": "Clean architectural concrete shell ready for custom room partitioning and glazing.",
+        "updatedAt": "2026-12-21T15:13:00.366Z",
+        "rooms": [
+          {
+            "id": "room_main",
+            "name": "Main Studio",
+            "centerX": 0,
+            "centerZ": 0,
+            "length": 7.2,
+            "width": 5.4,
+            "wallHeight": 3.4,
+            "wallThickness": 0.24,
+            "floorMaterial": {
+              "id": "mat_wood_european_oak",
+              "name": "European Oak Plank",
+              "category": "wood",
+              "color": "#B8956E",
+              "roughness": 0.52,
+              "metalness": 0,
+              "normalScale": 0.55,
+              "displacementScale": 0.004,
+              "transmission": 0,
+              "ior": 1.5,
+              "opacity": 1,
+              "tileScale": 0.65,
+              "texturePattern": "wood_plank"
+            },
+            "ceilingMaterial": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "showCeiling": false,
+            "wallIds": [
+              "room_main_wall_n",
+              "room_main_wall_e",
+              "room_main_wall_s",
+              "room_main_wall_w"
+            ]
+          }
+        ],
+        "walls": [
+          {
+            "id": "room_main_wall_n",
+            "name": "Main Studio North Wall",
+            "roomId": "room_main",
+            "start": {
+              "x": -3.6,
+              "z": -2.7
+            },
+            "end": {
+              "x": 3.6,
+              "z": -2.7
+            },
+            "height": 3.4,
+            "thickness": 0.24,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": [
+              {
+                "id": "open_main_win",
+                "wallId": "room_main_wall_n",
+                "type": "window",
+                "style": "sliding_modern",
+                "offset": 3.6,
+                "width": 2.2,
+                "height": 1.5,
+                "sillHeight": 0.9,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_glass_clear",
+                  "name": "Clear Architectural Glass",
+                  "category": "glass",
+                  "color": "#DCE9EC",
+                  "roughness": 0.04,
+                  "metalness": 0.05,
+                  "normalScale": 0,
+                  "displacementScale": 0,
+                  "transmission": 0.92,
+                  "ior": 1.52,
+                  "opacity": 0.32,
+                  "tileScale": 1,
+                  "texturePattern": "solid"
+                },
+                "label": "North Window"
+              }
+            ]
+          },
+          {
+            "id": "room_main_wall_e",
+            "name": "Main Studio East Wall",
+            "roomId": "room_main",
+            "start": {
+              "x": 3.6,
+              "z": -2.7
+            },
+            "end": {
+              "x": 3.6,
+              "z": 2.7
+            },
+            "height": 3.4,
+            "thickness": 0.24,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": [
+              {
+                "id": "open_main_door",
+                "wallId": "room_main_wall_e",
+                "type": "door",
+                "style": "single_panel",
+                "offset": 2.7,
+                "width": 0.95,
+                "height": 2.2,
+                "sillHeight": 0,
+                "frameMaterial": {
+                  "id": "mat_metal_blackened_steel",
+                  "name": "Blackened Steel",
+                  "category": "metal",
+                  "color": "#25282D",
+                  "roughness": 0.38,
+                  "metalness": 0.9,
+                  "normalScale": 0.25,
+                  "displacementScale": 0,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 1.5,
+                  "texturePattern": "brushed_metal"
+                },
+                "panelMaterial": {
+                  "id": "mat_wood_walnut",
+                  "name": "American Walnut",
+                  "category": "wood",
+                  "color": "#5C4030",
+                  "roughness": 0.42,
+                  "metalness": 0,
+                  "normalScale": 0.6,
+                  "displacementScale": 0.003,
+                  "transmission": 0,
+                  "ior": 1.5,
+                  "opacity": 1,
+                  "tileScale": 0.8,
+                  "texturePattern": "wood_plank"
+                },
+                "swingAngle": 15,
+                "label": "Entry Door"
+              }
+            ]
+          },
+          {
+            "id": "room_main_wall_s",
+            "name": "Main Studio South Wall",
+            "roomId": "room_main",
+            "start": {
+              "x": 3.6,
+              "z": 2.7
+            },
+            "end": {
+              "x": -3.6,
+              "z": 2.7
+            },
+            "height": 3.4,
+            "thickness": 0.24,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": []
+          },
+          {
+            "id": "room_main_wall_w",
+            "name": "Main Studio West Wall",
+            "roomId": "room_main",
+            "start": {
+              "x": -3.6,
+              "z": 2.7
+            },
+            "end": {
+              "x": -3.6,
+              "z": -2.7
+            },
+            "height": 3.4,
+            "thickness": 0.24,
+            "material": {
+              "id": "mat_plaster_warm_white",
+              "name": "Warm Plaster White",
+              "category": "plaster",
+              "color": "#EAE6DF",
+              "roughness": 0.88,
+              "metalness": 0,
+              "normalScale": 0.35,
+              "displacementScale": 0,
+              "transmission": 0,
+              "ior": 1.45,
+              "opacity": 1,
+              "tileScale": 0.5,
+              "texturePattern": "plaster"
+            },
+            "openings": []
+          }
+        ],
+        "columns": [],
+        "objects": [],
+        "lighting": {
+          "preset": "daylight",
+          "sunAzimuth": 130,
+          "sunElevation": 45,
+          "sunIntensity": 2.5,
+          "ambientIntensity": 0.65,
+          "hdriPreset": "sky_clear",
+          "exposure": 1.1,
+          "whiteBalance": 5600,
+          "fogEnabled": true,
+          "interiorLights": [
+            {
+              "id": "lgt_main_area",
+              "name": "Ceiling Softbox",
+              "type": "area",
+              "position": {
+                "x": 0,
+                "y": 3.25,
+                "z": 0
+              },
+              "target": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "intensity": 16,
+              "colorTemperature": 4200,
+              "width": 2,
+              "height": 1.5,
+              "enabled": true
+            }
+          ]
+        },
+        "camera": {
+          "position": {
+            "x": -6.48,
+            "y": 6.46,
+            "z": 8.64
+          },
+          "target": {
+            "x": 0,
+            "y": 0.9,
+            "z": 0
+          },
+          "focalLength": 32
+        },
+        "cameraPresets": [
+          {
+            "id": "cam_overview",
+            "name": "Overview",
+            "position": {
+              "x": -6.48,
+              "y": 6.46,
+              "z": 8.64
+            },
+            "target": {
+              "x": 0,
+              "y": 0.9,
+              "z": 0
+            },
+            "focalLength": 32
+          },
+          {
+            "id": "cam_interior",
+            "name": "Interior Eye-Level",
+            "position": {
+              "x": -2.52,
+              "y": 1.55,
+              "z": 1.89
+            },
+            "target": {
+              "x": 1.08,
+              "y": 1,
+              "z": -1.35
+            },
+            "focalLength": 24
+          },
+          {
+            "id": "cam_plan",
+            "name": "Top Plan View",
+            "position": {
+              "x": 0,
+              "y": 12.96,
+              "z": 0.05
+            },
+            "target": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "focalLength": 40
+          }
+        ],
+        "renderSettings": {
+          "width": 1920,
+          "height": 1080,
+          "samples": 256,
+          "denoiser": "OPENIMAGEDENOISE",
+          "colorManagement": "AgX",
+          "look": "AgX - Medium High Contrast",
+          "maxBounces": 8,
+          "useGpu": true,
+          "exposureEV": 0,
+          "whiteBalanceKelvin": 5600
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "proc_sofa_sectional",
+      "name": "L-Shape Sectional Sofa",
+      "category": "sofas",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "sofa_sectional",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "ed746e5c4e281c01b67d1f27306fa293ede140ec31fa361321aecb5a270e400c",
+      "dimensions": {
+        "width": 2.95,
+        "depth": 1.75,
+        "height": 0.78
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "sofas",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_sofa_modern_3seat",
+      "name": "Architectural 3-Seat Sofa",
+      "category": "sofas",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "sofa_modern_3seat",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "d6477bfa7ab7cad08e83c4d72602601857e1633e065a187d4838d0b7bde252c0",
+      "dimensions": {
+        "width": 2.35,
+        "depth": 0.94,
+        "height": 0.76
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "sofas",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_bed_platform_queen",
+      "name": "Platform Queen Bed",
+      "category": "beds",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "bed_platform_queen",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "8838528abfa110bc69e3948e74ba57a2eb6fff24f2e18b7b448a744f601f36ab",
+      "dimensions": {
+        "width": 1.95,
+        "depth": 2.25,
+        "height": 1.15
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "beds",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_chair_lounge",
+      "name": "Sculpted Lounge Chair",
+      "category": "chairs",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "chair_lounge",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "32b50ee8f3e61a3d4be7c2073414b4ef4f9f9d26349f6249f074c66edfc9c73b",
+      "dimensions": {
+        "width": 0.78,
+        "depth": 0.82,
+        "height": 0.74
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "chairs",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_chair_dining",
+      "name": "Wishbone Dining Chair",
+      "category": "chairs",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "chair_dining",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "07dfcbedf59c487ea79d016749546e8a6ebc47a3f1f4d06cb45f825fb27d00c0",
+      "dimensions": {
+        "width": 0.54,
+        "depth": 0.54,
+        "height": 0.79
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "chairs",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_table_dining_oak",
+      "name": "Solid Oak Dining Table",
+      "category": "tables",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "table_dining_oak",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "c5a924aace4e57f280cbba4967a088ce283fc2bb286508ce1052adf9929f2e15",
+      "dimensions": {
+        "width": 2.2,
+        "depth": 1,
+        "height": 0.75
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "tables",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_table_coffee_travertine",
+      "name": "Travertine Coffee Table",
+      "category": "tables",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "table_coffee_travertine",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "67807a5ac02e936c9fb59b848cc37a287b7cb8ec9d3f5ce5df747e89c80b3b8b",
+      "dimensions": {
+        "width": 1.35,
+        "depth": 0.75,
+        "height": 0.36
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "tables",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_table_side_round",
+      "name": "Drum Side Table",
+      "category": "tables",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "table_side_round",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "41d0cb999b37fb0bf48c6debebcfc5fc5a3083d5fe9876644edb3a84fbcc6e3f",
+      "dimensions": {
+        "width": 0.48,
+        "depth": 0.48,
+        "height": 0.52
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "tables",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_wardrobe_fluted",
+      "name": "Fluted Oak Wardrobe",
+      "category": "wardrobes",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "wardrobe_fluted",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "c3f47158fe258cf870b19b2dbe1dea0b21508717100347a2a782eaf333914438",
+      "dimensions": {
+        "width": 1.8,
+        "depth": 0.62,
+        "height": 2.4
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "wardrobes",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_kitchen_cabinet_run",
+      "name": "Kitchen Island & Sink Run",
+      "category": "kitchen",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "kitchen_cabinet_run",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "8dfb402d9843e7714a702a3c294b916aaff554f2d1822bc135189d127e64c857",
+      "dimensions": {
+        "width": 2.6,
+        "depth": 0.7,
+        "height": 0.92
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "kitchen",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_storage_credenza",
+      "name": "Architectural Media Credenza",
+      "category": "storage",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "storage_credenza",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "72324717da754de86f3b19c72142fbeb1bcb5a5773490d03c44b71e2f0ecab82",
+      "dimensions": {
+        "width": 2.1,
+        "depth": 0.48,
+        "height": 0.66
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "storage",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_storage_bookshelf",
+      "name": "Open Brass Bookshelf",
+      "category": "storage",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "storage_bookshelf",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "4968d343f2e3fbfc54105be852369ea9931f2b3d96160bda0ac37526cda5daa0",
+      "dimensions": {
+        "width": 1.4,
+        "depth": 0.36,
+        "height": 2.05
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "storage",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_light_pendant_brass",
+      "name": "Linear Brass Pendant",
+      "category": "lighting",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "light_pendant_brass",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "32ca909abe9638a48803bee86eb21688a3fc4896eb198711643c54dc5b109947",
+      "dimensions": {
+        "width": 1.35,
+        "depth": 0.24,
+        "height": 0.78
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "lighting",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_light_floor_arc",
+      "name": "Arc Floor Lamp",
+      "category": "lighting",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "light_floor_arc",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "0f45d67098824f0dffad3bd3f08c64a9f773bddbd00d3f8cd4683fc26597572e",
+      "dimensions": {
+        "width": 1.15,
+        "depth": 0.42,
+        "height": 1.88
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "lighting",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_curtain_drapery",
+      "name": "Pleated Linen Curtains",
+      "category": "curtains",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "curtain_drapery",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "424931b291680c30c2a563b0f92eeb88ab3c78408b02201377a15c744dfa083b",
+      "dimensions": {
+        "width": 2.6,
+        "depth": 0.16,
+        "height": 2.75
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "curtains",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_mirror_arched_brass",
+      "name": "Arched Floor Mirror",
+      "category": "mirrors",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "mirror_arched_brass",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "8b719f1991ab6b198c39d4c1cd0bcb90c160b944483513055bce5293655aa511",
+      "dimensions": {
+        "width": 0.92,
+        "depth": 0.08,
+        "height": 2
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "mirrors",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_plant_fiddle_leaf",
+      "name": "Potted Fiddle-Leaf Tree",
+      "category": "plants",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "plant_fiddle_leaf",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "8e7d7262d18c1ecddeb9b5767eb33097a67eacc987a009ddd1ce55f192cb3326",
+      "dimensions": {
+        "width": 0.72,
+        "depth": 0.72,
+        "height": 1.55
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "plants",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_decor_vase_trio",
+      "name": "Travertine Vase Trio",
+      "category": "decor",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "decor_vase_trio",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "5ba52c40bdfba6379804aff865ac22674e5e2ed7ca091ef75a21b58ee576563a",
+      "dimensions": {
+        "width": 0.44,
+        "depth": 0.24,
+        "height": 0.34
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "decor",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_decor_wall_art",
+      "name": "Framed Architectural Artwork",
+      "category": "decor",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "decor_wall_art",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "31ab14d333a06052380e63a9f4be1df466d27bbc3da2681f8e4a2e217cf01a6e",
+      "dimensions": {
+        "width": 1.4,
+        "depth": 0.06,
+        "height": 1
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "decor",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_decor_area_rug",
+      "name": "Woven Wool Area Rug",
+      "category": "decor",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "decor_area_rug",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "7fb4804534a59eab4783b966fefeb732eedf6818c1b9e93777a4f28ed9f83af9",
+      "dimensions": {
+        "width": 3.2,
+        "depth": 2.4,
+        "height": 0.02
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "decor",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_arch_floating_stairs",
+      "name": "Floating Timber Stair Run",
+      "category": "architecture",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "arch_floating_stairs",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "7e23764fd4e44528612a7a160b02a8d8ff7aeaf39a6cdb77aa11a81ea3b81cf2",
+      "dimensions": {
+        "width": 1.05,
+        "depth": 2.8,
+        "height": 2.7
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "architecture",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    },
+    {
+      "id": "proc_arch_skylight_frame",
+      "name": "Architectural Skylight Frame",
+      "category": "architecture",
+      "format": "procedural",
+      "source": "open_source",
+      "sourceId": "arch_skylight_frame",
+      "author": "BuildWise 3D Procedural Library",
+      "license": "CC0-1.0 / BuildWise Built-in",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "approved",
+      "fileSizeBytes": 0,
+      "sha256": "5f8ba9be7f25d963352c2aa7fde25492f64bf95f05175ac5f8a73bd24e0b8271",
+      "dimensions": {
+        "width": 2,
+        "depth": 1.4,
+        "height": 0.16
+      },
+      "polyCount": 1400,
+      "textureStatus": "embedded",
+      "validationPassed": true,
+      "validationNotes": [
+        "Procedural multi-part Three.js geometry with paired PBR CanvasTextures.",
+        "Reconstructed natively in Blender Cycles via render_scene.py."
+      ],
+      "tags": [
+        "architecture",
+        "parametric",
+        "pbr",
+        "built-in"
+      ],
+      "createdAt": "2026-12-21T15:13:00.365Z",
+      "updatedAt": "2026-12-21T15:13:00.365Z"
+    }
+  ],
+  "renderJobs": []
+}

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.py[cod]
+*.db
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# live data snapshots + refresh log (rebuilt by tools/refresh_live_data.py)
+data_production/live/
+live_refresh.log
+
+# secrets / local state must never ship
+.env
+.env.*
+!.env.example
+!.env.mock.example
+*.log
+buildwise.db*
+.venv/

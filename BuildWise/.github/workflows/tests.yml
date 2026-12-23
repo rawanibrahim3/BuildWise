@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: The compose file is valid and refuses to start without an API key
+        run: |
+          if docker compose config -q 2>/dev/null; then echo "compose must refuse to start without BUILDWISE_API_KEY"; exit 1; fi
+          BUILDWISE_API_KEY=test-key-with-16-plus-characters docker compose config -q

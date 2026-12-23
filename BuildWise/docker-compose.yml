@@ -1,0 +1,54 @@
+# docker compose up --build        (needs BUILDWISE_API_KEY, 16+ random characters, in .env or the shell)
+services:
+  agents:
+    build: .
+    command: bash docker/start_agents.sh
+    volumes:
+      - ./data_production:/srv/data_production:ro
+    healthcheck:                    # all 8 agents must answer before the app starts (data load takes ~10-30 s)
+      test: ["CMD", "python", "-c", "import urllib.request as u; [u.urlopen(f'http://127.0.0.1:{p}/health', timeout=3) for p in range(9101, 9109)]"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+    restart: unless-stopped
+
+  refresher:                        # the only container that calls the internet for FX / macro / weather
+    build: .
+    user: "0:0"
+    command: sh -c "while true; do python tools/refresh_live_data.py; sleep 21600; done"
+    volumes:
+      - ./data_production:/srv/data_production
+    restart: unless-stopped
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      agents:
+        condition: service_healthy
+    environment:
+      BUILDWISE_ENVIRONMENT: production            # refuses to start without a real API key
+      BUILDWISE_API_KEY: ${BUILDWISE_API_KEY:?Set BUILDWISE_API_KEY (16+ random characters) in .env or the shell}
+      BUILDWISE_ADMIN_KEY: ${BUILDWISE_ADMIN_KEY:-}
+      BUILDWISE_DATABASE_PATH: /data/buildwise.db
+      BUILDWISE_LOCATION_CONTACT: ${BUILDWISE_LOCATION_CONTACT:-set-your-email@example.com}
+      BUILDWISE_GEMINI_API_KEY: ${BUILDWISE_GEMINI_API_KEY:-}      # web signals for the development outlook
+      BUILDWISE_GEMINI_MODEL: ${BUILDWISE_GEMINI_MODEL:-gemini-2.5-flash}
+      BUILDWISE_CORS_ORIGINS: ${BUILDWISE_CORS_ORIGINS:-http://localhost:8000}
+      BUILDWISE_PROPERTY_AGENT_URL: http://agents:9101
+      BUILDWISE_INVESTMENT_AGENT_URL: http://agents:9102
+      BUILDWISE_PLANNING_AGENT_URL: http://agents:9103
+      BUILDWISE_WORKFORCE_AGENT_URL: http://agents:9104
+      BUILDWISE_BUDGET_AGENT_URL: http://agents:9105
+      BUILDWISE_RISK_AGENT_URL: http://agents:9106
+      BUILDWISE_MATERIAL_AGENT_URL: http://agents:9107
+      BUILDWISE_REPORT_AGENT_URL: http://agents:9108
+    volumes:
+      - bw_data:/data
+      - ./data_production:/srv/data_production:ro
+    restart: unless-stopped
+
+volumes:
+  bw_data:

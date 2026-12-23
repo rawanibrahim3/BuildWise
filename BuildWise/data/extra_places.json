@@ -1,0 +1,4 @@
+{
+  "_readme": "Places OpenStreetMap is missing. Add only places you know exist. category: education | health | transport | retail. Remove the example entry rules in docs/LOCATION.md.",
+  "places": []
+}

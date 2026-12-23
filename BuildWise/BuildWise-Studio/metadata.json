@@ -1,0 +1,8 @@
+{
+  "name": "Remix BuildWise 3D Engine",
+  "description": "Standalone 3D architectural home builder, PBR interior editor, automated 3D asset manager, and Blender Cycles rendering pipeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

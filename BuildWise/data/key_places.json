@@ -1,0 +1,9 @@
+{
+  "_readme": "Well-known places used for straight-line distances. Add or remove places freely. Coordinates are approximate.",
+  "places": [
+    {"name": "Downtown Cairo (Tahrir Square)", "lat": 30.0444, "lng": 31.2357},
+    {"name": "Cairo International Airport", "lat": 30.1219, "lng": 31.4056},
+    {"name": "Giza Pyramids", "lat": 29.9792, "lng": 31.1342},
+    {"name": "Alexandria city centre", "lat": 31.2001, "lng": 29.9187}
+  ]
+}

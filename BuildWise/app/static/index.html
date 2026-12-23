@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuildWise Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="bar">
+  <a class="brand" href="#overview" aria-label="BuildWise home">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5 38.5 20 20 38.5 1.5 20Z" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M20 12 28 20 20 28 12 20Z" fill="#fff"/></svg>
+    BUILDWISE
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview" class="active">Dashboard</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#agents">Agents</a>
+    <a href="#location">Location</a>
+    <a href="#workflow">Workflows</a>
+    <a href="/client/">Client page</a>
+    <a href="#build">Build your home</a>
+  </nav>
+  <div class="bar-right">
+    <button class="circle" id="goRun" type="button" aria-label="Go to the workflow form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg>
+    </button>
+    <div class="me">
+      <div class="avatar" aria-hidden="true">BW</div>
+      <div><small>Hello!</small><b>BuildWise Team</b></div>
+    </div>
+  </div>
+</header>
+
+<section id="overview" class="head">
+  <div>
+    <h1>Dashboard Overview</h1>
+    <p>Monitor your agent network in real-time</p>
+  </div>
+  <div class="controls">
+    <label class="select">
+      <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Refresh interval</span>
+      <select id="interval">
+        <option value="5000">Every 5 seconds</option>
+        <option value="15000" selected>Every 15 seconds</option>
+        <option value="30000">Every 30 seconds</option>
+        <option value="0">Paused</option>
+      </select>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </label>
+    <button class="btn" id="refreshBtn" type="button">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.85-3.4L23 10M1 14l4.65 4.4A9 9 0 0 0 20.5 15"/></svg></span>
+      Refresh
+    </button>
+  </div>
+</section>
+
+<section class="stats" aria-label="Summary">
+  <article class="stat dark">
+    <div class="label">Total Agents</div>
+    <div class="value" id="totalAgents">8</div>
+    <div class="foot">Specialist agent network</div>
+    <span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>
+  </article>
+  <article class="stat">
+    <div class="label">Healthy Agents</div>
+    <div class="value" id="healthyAgents">–</div>
+    <div class="foot" id="healthyFoot">Checking status…</div>
+    <span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+  </article>
+  <article class="stat grad">
+    <div class="label">Configured Agents</div>
+    <div class="value" id="configuredAgents">–</div>
+    <div class="foot" id="configuredFoot">URLs set in .env</div>
+    <span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+  </article>
+  <article class="stat">
+    <div class="label">Workflows Run</div>
+    <div class="value" id="workflowCount">0</div>
+    <div class="foot">Since you opened this page</div>
+    <span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg></span>
+  </article>
+</section>
+
+<section id="analytics" class="row">
+  <article class="panel">
+    <h3>Agent status over time</h3>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--c-healthy)"></i>Healthy</span>
+      <span><i style="background:var(--c-unhealthy)"></i>Unhealthy</span>
+      <span><i style="background:var(--c-missing)"></i>Not set up</span>
+    </div>
+    <div id="lineChart"></div>
+  </article>
+  <article class="panel">
+    <div class="health">
+      <div>
+        <h3>System health</h3>
+        <div class="big"><span id="healthBig">–</span><small>healthy</small></div>
+        <a class="btn plain" href="/docs">API docs</a>
+      </div>
+      <div id="donut"></div>
+    </div>
+  </article>
+</section>
+
+<section id="agents">
+  <div class="section-head"><h2>Agent directory</h2><span class="updated" id="updated">Waiting for first check…</span></div>
+  <div class="agents" id="agentCards"><div class="notice">Loading agents…</div></div>
+</section>
+
+<section id="live">
+  <div class="section-head"><h2>Live data</h2><span class="updated" id="liveUpdated">Loading…</span></div>
+  <div class="stats" id="liveCards"><div class="notice">Loading live data…</div></div>
+  <p class="small" id="liveNote"></p>
+</section>
+
+<section id="location" class="location">
+  <div class="section-head"><h2>Location analysis</h2><span class="updated">Egypt only. Map data from OpenStreetMap.</span></div>
+  <div class="loc-grid">
+    <article class="panel">
+      <form id="searchForm" class="searchrow" role="search">
+        <label for="searchQ" class="sr">Search an address or area</label>
+        <input id="searchQ" placeholder="Search an address or area, or click the map" autocomplete="off" maxlength="200">
+        <button class="btn plain" type="submit">Search</button>
+      </form>
+      <ul class="sresults" id="searchResults"></ul>
+      <div class="mapbar">
+        <div class="seg" role="group" aria-label="Map type">
+          <button type="button" id="baseMap" aria-pressed="true">Map</button>
+          <button type="button" id="baseSat" aria-pressed="false">Satellite</button>
+        </div>
+        <label class="opt2"><input type="checkbox" id="togServices" checked> Show services on the map</label>
+      </div>
+      <div id="map"></div>
+      <p class="small" id="mapMsg" role="status"></p>
+      <div class="legend2" aria-label="Map symbols">
+        <span><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>Schools</span>
+        <span><svg width="14" height="14" aria-hidden="true"><path d="M5 1h4v4h4v4H9v4H5V9H1V5h4z" fill="#000" stroke="#fff" stroke-width="1"/></svg>Healthcare</span>
+        <span><svg width="14" height="14" aria-hidden="true"><path d="M7 1.5 13 12.5H1z" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>Transport</span>
+        <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>Shops and services</span>
+      </div>
+      <p class="hint" id="picked">No place chosen yet. Click the map or search above.</p>
+      <div class="actions">
+        <button class="btn" id="analyzeBtn" type="button" disabled>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="lbl">Analyze this place</span>
+        </button>
+      </div>
+    </article>
+    <article class="panel" aria-live="polite">
+      <h3>Location report</h3>
+      <div id="report"><p class="empty">Choose a place and press Analyze. You will see nearby services, development signals and an indicative score.</p></div>
+    </article>
+  </div>
+  <div class="loc-grid2">
+    <article class="panel">
+      <h3>Saved analyses</h3>
+      <div id="locHistory"><p class="empty">Analyses you run are saved here.</p></div>
+    </article>
+    <article class="panel">
+      <h3>Compare two places</h3>
+      <div id="compare"><p class="empty">Run an analysis, then press "Add to comparison". Add a second place to see them side by side.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="workflow" class="workflow">
+  <div class="panel">
+    <h2>New project analysis</h2>
+    <p class="intro">Enter the project details and press Analyze. The specialist agents run in the right order and the Decision &amp; Report agent gives you a recommendation.</p>
+    <div class="pf">
+      <div><label for="projectId">Project name / ID <small>(optional)</small></label>
+        <input id="projectId" placeholder="e.g. BW-RES-001" autocomplete="off"></div>
+      <div><label for="fLocation">Location <b class="req">*</b></label>
+        <input id="fLocation" placeholder="e.g. New Cairo, Egypt" autocomplete="off">
+        <span class="fh">Or pick it on the map above and it fills in here.</span></div>
+      <div><label for="fType">Project type <b class="req">*</b></label>
+        <select id="fType"><option value="residential">Residential</option><option value="commercial">Commercial / administrative</option><option value="tourism">Tourism</option></select></div>
+      <div><label for="fLand">Land area (m²) <b class="req">*</b></label>
+        <input id="fLand" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 600"></div>
+      <div><label for="fFloors">Number of floors <b class="req">*</b></label>
+        <input id="fFloors" type="number" min="1" max="60" step="1" inputmode="numeric" placeholder="e.g. 5"></div>
+      <div><label for="fLandPrice">Land price (EGP) <small>(recommended)</small></label>
+        <input id="fLandPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 9000000">
+        <span class="fh">Without it the cost and the ROI leave the land out.</span></div>
+      <div><label for="clientBudget">Your available budget (EGP) <small>(optional)</small></label>
+        <input id="clientBudget" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 15000000">
+        <span class="fh">The report tells you whether it covers the estimated cost.</span></div>
+    </div>
+    <details class="adv"><summary>More inputs (optional)</summary>
+      <div class="pf">
+        <div><label for="fSale">Expected sale price per m² (EGP)</label><input id="fSale" type="number" min="1" step="any" inputmode="decimal" placeholder="Taken from similar properties if empty"></div>
+        <div><label for="fCost">Build cost per m² (EGP)</label><input id="fCost" type="number" min="1" step="any" inputmode="decimal" placeholder="Estimated from quotes if empty"></div>
+        <div><label for="fDur">Expected duration (months)</label><input id="fDur" type="number" min="1" step="any" inputmode="decimal" placeholder="Planned by the agents if empty"></div>
+        <div><label for="fCov">Building coverage of the land (0–1)</label><input id="fCov" type="number" min="0.05" max="1" step="0.01" inputmode="decimal" placeholder="e.g. 0.6"></div>
+      </div>
+    </details>
+    <details class="adv"><summary>Cost assumptions (editable defaults)</summary>
+      <p class="fh" style="margin:0 6px 12px">The agents estimate the structure only. These add the rest. The defaults are rough starting points: replace them with your own numbers.</p>
+      <div class="pf">
+        <div><label for="fFinish">Finishing (EGP per m²)</label><input id="fFinish" type="number" min="0" step="any" inputmode="decimal" value="4000"></div>
+        <div><label for="fMep">Electrical, plumbing, lifts (% of structure)</label><input id="fMep" type="number" min="0" max="100" step="any" inputmode="decimal" value="15"></div>
+        <div><label for="fPermits">Permits and fees (% of structure)</label><input id="fPermits" type="number" min="0" max="50" step="any" inputmode="decimal" value="3"></div>
+        <div><label for="fFin">Share paid by a bank loan (%)</label><input id="fFin" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"></div>
+      </div>
+    </details>
+    <details class="adv"><summary>Optimization (operations research, optional)</summary>
+      <p class="fh" style="margin:0 6px 12px">Leave empty to get the default analysis: critical path, schedule risk, cheapest suppliers, crew levelling and cost/ROI simulations. Fill a field to add a constraint.</p>
+      <div class="pf">
+        <div><label for="fTargetMonths">Target duration (months)</label><input id="fTargetMonths" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 10"><span class="fh">Finds the cheapest way to shorten the schedule</span></div>
+        <div><label for="fMaxDelivery">Latest delivery of materials (days)</label><input id="fMaxDelivery" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 7"></div>
+        <div><label for="fMaxSuppliers">Maximum number of suppliers</label><input id="fMaxSuppliers" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 4"></div>
+        <div><label for="fMinRating">Minimum supplier rating (1-5)</label><input id="fMinRating" type="number" min="1" max="5" step="any" inputmode="decimal" placeholder="e.g. 3.5"></div>
+        <div><label for="fPortfolio">Portfolio budget (EGP)</label><input id="fPortfolio" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 50000000"><span class="fh">Picks the best properties to buy within this budget</span></div>
+      </div>
+    </details>
+    <label class="opt"><input type="checkbox" id="useLocation" disabled> <span id="useLocationText">Send the chosen place to the agents (choose one on the map first)</span></label>
+    <p class="err" id="formErr" role="alert"></p>
+    <div class="actions">
+      <div class="keybox" id="keyBox" hidden><label for="apiKey">API key <small>(if enabled)</small></label>
+        <input id="apiKey" type="password" placeholder="Leave empty if not set" autocomplete="off"></div>
+      <button class="btn plain ghost" id="fillExample" type="button">Fill example</button>
+      <button class="btn" id="projAnalyze" type="button">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        <span class="lbl">Analyze project</span>
+      </button>
+    </div>
+    <details class="adv"><summary>Advanced: edit the tasks JSON directly</summary>
+      <div class="fields" style="grid-template-columns:1fr"><div>
+        <label for="tasks">Tasks (JSON)</label>
+        <textarea id="tasks" spellcheck="false">[
+  {"task_type":"property","payload":{"location":"New Cairo, Egypt","project_type":"residential"}}
+]</textarea></div></div>
+      <div class="actions">
+        <button class="btn plain ghost" id="exampleBtn" type="button">Load full example</button>
+        <button class="btn" id="runButton" type="button">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          <span class="lbl">Run workflow</span>
+        </button>
+      </div>
+    </details>
+    <div class="result" id="workflowResult" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="row history">
+    <article class="panel">
+      <h3>Recent workflows</h3>
+      <div id="historyList"><p class="empty">Loading…</p></div>
+    </article>
+    <article class="panel">
+      <h3>Average response time by agent</h3>
+      <div id="responseTimes"><p class="empty">Loading…</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="build" style="scroll-margin-top:70px">
+  <h2>Build your home</h2>
+  <p><a href="/build" target="_blank">Open full screen</a></p>
+  <iframe src="/build" title="Build your home" loading="lazy" allow="fullscreen" style="width:100%;height:80vh;border:0;border-radius:12px"></iframe>
+</section>
+
+<p class="foot-link"><a href="/docs">API documentation</a></p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const NAMES={property:"Property Agent",investment:"Investment Agent",planning:"Project Planning Agent",workforce:"Workforce Agent",budget:"Budget Agent",risk:"Risk Agent",material:"Material Agent",report:"Decision & Report Agent"};
+const COL={healthy:"#b8f53d",unhealthy:"#7a9a2a",missing:"#555"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAX_POINTS=12;
+const VID=(()=>{const mk=()=>(window.crypto&&crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):(Math.random().toString(36).slice(2)+Date.now().toString(36)+"bwvisitor"));
+  try{let v=localStorage.getItem("bw_vid");if(!/^[A-Za-z0-9_-]{8,64}$/.test(v||"")){v=mk();localStorage.setItem("bw_vid",v)}return v}catch(e){return mk()}})();
+const SID=(()=>{try{let s=sessionStorage.getItem("bw_sid");if(!s){s="s"+VID.slice(0,10)+Date.now().toString(36);sessionStorage.setItem("bw_sid",s)}return s}catch(e){return "s"+VID.slice(0,10)}})();
+const authHeaders=(extra={})=>{const k=$("apiKey").value.trim();const h={...extra,"X-Visitor-Id":VID};if(k)h["X-API-Key"]=k;
+  try{const a=sessionStorage.getItem("bw_admin");if(a)h["X-Admin-Key"]=a}catch(e){}return h};
+let history=[],runCount=0,timer=null,state=null;
+
+/* ---------- charts (plain SVG, no libraries) ---------- */
+function drawLine(){
+  const el=$("lineChart"),W=Math.max(el.clientWidth,260),H=270;
+  const m={l:30,r:12,t:14,b:36};
+  const max=Math.max(8,state?state.total:8),step=max>8?Math.ceil(max/4):2;
+  const n=history.length,iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=i=>m.l+(n<2?.5:i/(n-1))*iw,Y=v=>m.t+(1-v/max)*ih;
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(state?`Latest check: ${state.healthy} healthy, ${state.unhealthy} unhealthy, ${state.missing} not set up`:"No data yet")}">`;
+  for(let v=0;v<=max;v+=step){
+    s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?"#555":"#333"}"/>`;
+    s+=`<text class="svgtext" x="${m.l-10}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#000">${v}</text>`;
+  }
+  if(n){
+    const picks=n<=6?history.map((_,i)=>i):[0,1,2,3,4,5].map(k=>Math.round(k*(n-1)/5));
+    [...new Set(picks)].forEach(i=>{
+      const an=n>1&&i===n-1?"end":"middle";
+      s+=`<text class="svgtext" x="${X(i)}" y="${H-10}" text-anchor="${an}" font-size="12" fill="#000">${history[i].time}</text>`;
+    });
+    [["missing"],["unhealthy"],["healthy"]].forEach(([k])=>{
+      const pts=history.map((h,i)=>[X(i),Y(h[k])]);
+      const lw=k==="missing"?8:2.5,dr=k==="missing"?6:3.5;
+      if(n>1)s+=`<polyline fill="none" stroke="${COL[k]}" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+      pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${dr}" fill="${COL[k]}"/>`});
+    });
+  }else{
+    s+=`<text class="svgtext" x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="#444">Waiting for the first health check…</text>`;
+  }
+  $("lineChart").innerHTML=s+"</svg>";
+}
+
+function drawDonut(){
+  const vals=state?[state.healthy,state.unhealthy,state.missing]:[0,0,0];
+  const names=["Healthy","Unhealthy","Not set up"],cols=[COL.healthy,COL.unhealthy,COL.missing];
+  const total=vals.reduce((a,b)=>a+b,0);
+  const cx=170,cy=125,r=62,sw=38,C=2*Math.PI*r;
+  let s=`<svg viewBox="0 0 340 250" role="img" aria-label="${esc(state?names.map((nm,i)=>`${nm}: ${vals[i]}`).join(", "):"No data yet")}">`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#333" stroke-width="${sw}"/>`;
+  let acc=0;
+  vals.forEach((v,i)=>{
+    if(!v||!total)return;
+    const frac=v/total,len=frac*C;
+    s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="${sw}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    const mid=(acc+frac/2)*2*Math.PI,lr=r+sw/2+16;
+    const lx=cx+lr*Math.sin(mid),ly=cy-lr*Math.cos(mid),sn=Math.sin(mid);
+    const anchor=Math.abs(sn)<.3?"middle":sn>0?"start":"end";
+    s+=`<text class="svgtext" x="${lx}" y="${ly-2}" text-anchor="${anchor}" font-size="15" fill="#000">${names[i]}</text>`;
+    s+=`<text class="svgtext" x="${lx}" y="${ly+16}" text-anchor="${anchor}" font-size="14" fill="#444">${v} of ${total}</text>`;
+    acc+=frac;
+  });
+  $("donut").innerHTML=s+"</svg>";
+}
+
+/* ---------- agent status ---------- */
+const ICON={
+  ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v7"/><path d="M12 18h.01"/></svg>',
+  off:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg>'
+};
+async function refreshHealth(){
+  try{
+    const [hr,dr]=await Promise.all([fetch("/agents/health",{headers:authHeaders()}),fetch("/agents",{headers:authHeaders()})]);
+    if(!hr.ok||!dr.ok)throw Error("The orchestrator returned an error.");
+    const health=await hr.json(),dir=await dr.json(),map=Object.fromEntries(health.map(x=>[x.agent_key,x]));
+    const all=dir.map(x=>({...x,...(map[x.agent_key]||{})}));
+    const total=all.length,healthy=all.filter(x=>x.healthy).length,configured=all.filter(x=>x.configured).length;
+    state={total,healthy,configured,unhealthy:configured-healthy,missing:total-configured};
+    const now=new Date();
+    history.push({time:now.toLocaleTimeString("en-GB"),...state});
+    if(history.length>MAX_POINTS)history.shift();
+
+    $("totalAgents").textContent=total;
+    $("healthyAgents").textContent=healthy;
+    $("configuredAgents").textContent=configured;
+    $("healthyFoot").textContent=healthy===1?"1 API responding":healthy+" APIs responding";
+    $("configuredFoot").textContent=state.missing?state.missing+" still missing a URL in .env":"All URLs set in .env";
+    $("healthBig").textContent=healthy+"/"+total;
+    $("updated").textContent="Last checked at "+now.toLocaleTimeString("en-GB");
+    $("agentCards").innerHTML=all.map(a=>{
+      const k=a.healthy?"ok":a.configured?"warn":"off";
+      const txt=a.healthy?"Healthy":a.configured?"Not responding":"Not set up";
+      return `<article class="agent"><span class="circle ${k==="ok"?"":k}" aria-hidden="true">${ICON[k]}</span><div><b>${esc(NAMES[a.agent_key]||a.agent_name)}</b><span>${txt}</span></div></article>`;
+    }).join("");
+    drawLine();drawDonut();loadHistory();loadLive();
+  }catch(e){
+    $("healthyFoot").textContent="Can't reach the orchestrator";
+    $("agentCards").innerHTML=`<div class="notice"><b>Can't load agent status.</b> Check that the server is running, then press Refresh. (${esc(e.message)})</div>`;
+  }
+}
+function schedule(){
+  clearInterval(timer);
+  const ms=+$("interval").value;
+  if(ms)timer=setInterval(refreshHealth,ms);
+}
+
+
+/* ---------- live data ---------- */
+const liveBadge=x=>!x||x.value==null?'<span class="tag">No data</span>':x.is_live?'<span class="tag dark">Live</span>':'<span class="tag outline">Not up to date</span>';
+const ageTxt=h=>h==null?"never":h<1?"just now":h<48?Math.round(h)+" h ago":Math.round(h/24)+" d ago";
+async function loadLive(){
+  const box=$("liveCards");
+  try{
+    const r=await fetch("/live/status",{headers:authHeaders()});
+    if(r.status===401)throw Error("The API key is missing or wrong.");
+    if(!r.ok)throw Error("HTTP "+r.status);
+    const d=await r.json();
+    if(!d.available){
+      $("liveUpdated").textContent="Not available";
+      box.innerHTML=`<div class="notice"><b>No live data yet.</b> Run <code>python tools/refresh_live_data.py</code>, then press Refresh. Agents keep using their placeholder values until then. ${esc(d.note||"")}</div>`;
+      $("liveNote").textContent="";return;
+    }
+    const foot=x=>[x&&x.source,x&&x.as_of].filter(Boolean).join(" · ");
+    const card=(label,x,fmt)=>`<article class="stat"><div class="label">${label}</div><div class="value">${x&&x.value!=null?fmt(+x.value):"–"}</div><div class="foot">${liveBadge(x)} ${esc(foot(x))}</div></article>`;
+    const ages=(d.status&&d.status.last_sync_age_hours)||{};
+    box.innerHTML=card("USD → EGP",d.fx_usd_egp,v=>v.toFixed(2))
+      +card("Inflation (annual)",d.inflation_pct,v=>v.toFixed(1)+"%")
+      +card("Lending rate",d.lending_rate_pct,v=>v.toFixed(1)+"%")
+      +`<article class="stat"><div class="label">Last refresh</div><ul class="ages"><li><span>FX</span>${ageTxt(ages.fx)}</li><li><span>Macro</span>${ageTxt(ages.macro)}</li><li><span>Weather</span>${ageTxt(ages.weather)}</li></ul></article>`;
+    $("liveUpdated").textContent="Checked at "+new Date().toLocaleTimeString("en-GB");
+    $("liveNote").textContent="USD → EGP is a third-party rate, not the official Central Bank rate. Weather data by Open-Meteo.com.";
+  }catch(e){
+    $("liveUpdated").textContent="Unavailable";
+    box.innerHTML=`<div class="notice"><b>Can't load live data.</b> ${esc(e.message)}</div>`;
+  }
+}
+
+
+/* ---------- project form -> tasks ---------- */
+const numVal=id=>{const v=$(id).value.trim();return v===""?null:Number(v)};
+const cbVal=()=>numVal("clientBudget");
+/* defaults below mirror COST_DEFAULTS in report_agent/main.py */
+const COST_FIELDS=[["fLandPrice","land_price_egp",0,1e12,"Land price"],["fFinish","finishing_per_m2_egp",0,1e6,"Finishing cost"],
+  ["fMep","mep_pct",0,100,"Electrical, plumbing and lifts"],["fPermits","permits_pct",0,50,"Permits and fees"],["fFin","financed_share_pct",0,100,"Loan share"]];
+function readCosts(){
+  const o={},err=[];
+  for(const [id,key,lo,hi,label] of COST_FIELDS){
+    const v=numVal(id);if(v===null)continue;
+    if(!(v>=lo&&v<=hi))err.push(`${label} must be between ${lo} and ${hi.toLocaleString("en-US")}.`);else o[key]=v;
+  }
+  return{o,err};
+}
+function buildTasksFromForm(){
+  const err=[],loc=$("fLocation").value.trim(),land=numVal("fLand"),fl=numVal("fFloors"),cb=cbVal();
+  if(loc.length<2)err.push("Enter the project location.");
+  if(!(land>0))err.push("Land area must be a number above 0.");
+  if(!(Number.isInteger(fl)&&fl>=1&&fl<=60))err.push("Floors must be a whole number between 1 and 60.");
+  if(cb!==null&&!(cb>0))err.push("Your budget must be above 0, or leave it empty.");
+  const opt={sale:numVal("fSale"),cost:numVal("fCost"),dur:numVal("fDur"),cov:numVal("fCov")};
+  for(const [k,label] of [["sale","Sale price"],["cost","Build cost"],["dur","Duration"]])
+    if(opt[k]!==null&&!(opt[k]>0))err.push(label+" must be above 0, or leave it empty.");
+  if(opt.cov!==null&&!(opt.cov>0&&opt.cov<=1))err.push("Coverage must be between 0 and 1, or leave it empty.");
+  err.push(...readCosts().err);
+  if(err.length)return{err};
+  const prop={location:loc,project_type:$("fType").value,land_area_m2:land,floors:fl};
+  if(opt.cov!==null)prop.coverage_ratio=opt.cov;
+  const inv={};
+  if(opt.sale!==null)inv.sale_price_per_m2_egp=opt.sale;
+  if(opt.cost!==null)inv.cost_per_m2_egp=opt.cost;
+  if(opt.dur!==null)inv.duration_months=opt.dur;
+  const orv={tm:numVal("fTargetMonths"),dl:numVal("fMaxDelivery"),ms:numVal("fMaxSuppliers"),mr:numVal("fMinRating"),pf:numVal("fPortfolio")};
+  for(const [k,label] of [["tm","Target duration"],["dl","Latest delivery"],["ms","Maximum number of suppliers"],["pf","Portfolio budget"]])
+    if(orv[k]!==null&&!(orv[k]>0))err.push(label+" must be above 0, or leave it empty.");
+  if(orv.mr!==null&&!(orv.mr>=1&&orv.mr<=5))err.push("Minimum supplier rating must be between 1 and 5, or leave it empty.");
+  if(err.length)return{err};
+  const planP={},matP={};
+  if(orv.tm!==null)planP.target_months=orv.tm;
+  if(orv.dl!==null)matP.max_delivery_days=orv.dl;
+  if(orv.ms!==null)matP.max_suppliers=Math.round(orv.ms);
+  if(orv.mr!==null)matP.min_reliability=orv.mr;
+  if(orv.pf!==null)inv.portfolio_budget_egp=orv.pf;
+  const t=(task_type,depends_on,payload)=>({task_type,...(depends_on?{depends_on}:{}),...(payload&&Object.keys(payload).length?{payload}:{})});
+  return{tasks:[t("property",null,prop),t("investment",["property"],inv),t("planning",["property"],planP),
+    t("workforce",["planning"]),t("material",["planning"],matP),t("budget",["planning","workforce","material"]),
+    t("risk",["planning","budget"])]};
+}
+async function analyzeProject(){
+  const b=$("projAnalyze"),lbl=b.querySelector(".lbl"),r=buildTasksFromForm();
+  $("formErr").textContent=r.err?r.err.join(" "):"";
+  if(r.err)return;
+  $("tasks").value=JSON.stringify(r.tasks,null,2);
+  b.disabled=true;lbl.textContent="Analyzing…";
+  try{await runWorkflow()}finally{b.disabled=false;lbl.textContent="Analyze project";
+    $("workflowResult").scrollIntoView({behavior:"smooth",block:"nearest"})}
+}
+
+/* ---------- readable decision card ---------- */
+const DECISION={"proceed to detailed study":["Proceed to detailed study","dark"],"review before proceeding":["Review before proceeding","outline"],"not recommended":["Not recommended","outline"],"incomplete data":["Incomplete data",""]};
+/* Latin/number runs inside Arabic text are isolated so punctuation lands on the right side */
+const bidi=t=>String(t??"").split(/([A-Za-z0-9](?:[A-Za-z0-9 ,.:=%+\-\/_@]*[A-Za-z0-9%])?)/).map((p,i)=>i%2?`<bdi dir="ltr">${esc(p)}</bdi>`:esc(p)).join("");
+const fmtN=n=>typeof n==="number"?Math.round(n).toLocaleString("en-US"):"–";
+let lastDoc=null;
+function decisionHtml(d){
+  const r=d&&d.report_result&&d.report_result.data;
+  if(!r||!r.decision)return"";
+  lastDoc=d;
+  const [label,cls]=DECISION[r.decision]||[r.decision,""];
+  const kpi=(k,v)=>`<div class="kpi"><small>${k}</small><b>${v}</b></div>`;
+  const issues=[...(r.failed_tasks||[]).map(t=>"Failed: "+t),...(r.missing_tasks||[]).map(t=>"Missing: "+t),...(r.warnings||[])];
+  const live=r.live_data||{},fc=r.full_cost,bc=r.budget_check;
+  const rows=[...(fc?[["Structure (agents' estimate)",fmtN(fc.structure_egp)],["Finishing",fmtN(fc.finishing_egp)],["Electrical, plumbing, lifts",fmtN(fc.mep_egp)],
+    ["Permits and fees",fmtN(fc.permits_egp)],["Land",fc.land_included?fmtN(fc.land_egp):"not entered"],...(fc.financing_egp?[["Financing",fmtN(fc.financing_egp)]]:[]),["Total cost",fmtN(fc.total_egp),1]]:[]),
+    ...(r.estimated_revenue_egp!=null?[["Estimated revenue",fmtN(r.estimated_revenue_egp)]]:[]),...(r.estimated_profit_egp!=null?[["Estimated profit",fmtN(r.estimated_profit_egp)]]:[])];
+  const when=new Date().toLocaleDateString("en-GB");
+  return `<div class="decision"><div class="printhead">BuildWise project report · ${esc((d.summary&&d.summary.project_id)||"–")} · ${when}</div>`
+    +`<div class="exp noprint"><button class="mini" type="button" data-act="print">Print / Save as PDF</button><button class="mini" type="button" data-act="csv">Download CSV (opens in Excel)</button></div>`
+    +`<p class="sum"><span class="tag ${cls}">${esc(label)}</span></p>`
+    +decisionHtml(r)+`<div class="sub">Original agent estimates</div>`
+    +`<div class="kpis">${kpi("ROI",r.roi_pct!=null?esc(r.roi_pct)+"%":"–")}${kpi(fc?"Total cost (EGP)":"Budget (EGP)",fmtN(r.total_project_cost_egp??r.total_budget_egp))}${kpi("Risk",esc(r.risk_level||"–"))}${kpi("Duration",r.duration_months!=null?esc(r.duration_months)+" months":"–")}${bc?kpi("Your budget",bc.status==="shortfall"?esc(bc.coverage_pct)+"% covered":"+"+esc(bc.margin_pct)+"% margin"):""}</div>`
+    +issues.map(t=>`<div class="warn">${esc(t)}</div>`).join("")
+    +(rows.length?`<table class="brk"><tbody>${rows.map(([k,v,t])=>`<tr${t?' class="tot"':""}><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`:"")
+    +((r.summary_ar||[]).length?`<ul class="lines">${r.summary_ar.map(l=>`<li dir="rtl" lang="ar">${bidi(l)}</li>`).join("")}</ul>`:"")
+    +orHtml(d)
+    +rateHtml("workflow",d.workflow_id||(d.summary&&d.summary.workflow_id))
+    +`<p class="small">Live data: ${live.available?"attached":"not attached"}. ${esc(r.disclaimer||"")}</p></div>`;
+}
+
+/* ---------- operations research section ---------- */
+function decisionHtml(r){
+  const o=r.or_decision,c=r.comparison;
+  if(!o||!c)return"";
+  const n=v=>v==null?"–":esc(Number(v).toLocaleString("en-US"));
+  const kp=(k,v)=>`<div class="kpi"><small>${k}</small><b>${v}</b></div>`;
+  const b=o.recommended,f=c.final;
+  let h=`<div class="orsec"><div class="sub">OR decision</div><p><b>Final decision: ${esc(f.decision)}</b> (${esc(o.status)})</p>`;
+  h+=`<table class="brk"><thead><tr><th></th><th>Original estimate</th><th>OR optimized</th></tr></thead><tbody><tr><td>Budget (EGP)</td><td>${n(c.original.budget_egp)}</td><td>${n(b&&b.required_budget_egp)}</td></tr><tr><td>ROI %</td><td>${n(c.original.roi_pct)}</td><td>${n(b&&b.roi_pct_at_p80)}</td></tr><tr><td>P80 days</td><td>${n(c.original.p80_days)}</td><td>${n(b&&b.p80_days)}</td></tr></tbody></table>`;
+  if(b)h+=`<div class="kpis">${kp("Workers",n(b.max_workers))}${kp("Supplier saving (EGP)",n(b.procurement_saving_egp))}${kp("Budget feasibility",b.budget_feasible==null?"No client budget given":b.budget_feasible?"Within budget":"Over budget")}</div>`;
+  h+=(o.explanation||o.missing||[]).map(x=>`<p class="small">${esc(x)}</p>`).join("");
+  if(o.scenarios)h+=`<details><summary>Scenarios (${o.scenarios.length})</summary><table class="brk"><tbody>${o.scenarios.map(s=>`<tr><td>${n(s.max_workers)} workers, crash ${n(s.crash_step)}, delivery ${n(s.delivery_days)} d</td><td>${n(s.required_budget_egp)} EGP, ${n(s.p80_days)} d</td><td>${esc(s.rejected_because||"Selected")}</td></tr>`).join("")}</tbody></table></details>`;
+  return h+"</div>";
+}
+function orHtml(d){
+  const res={};(d.task_results||[]).forEach(t=>{if(t.status==="success")res[t.task_type]=t.data||{}});
+  const pl=(res.planning||{}).operations_research,wf=(res.workforce||{}).crew_plan,mp=(res.material||{}).procurement_optimization,
+    inv=res.investment||{},bg=(res.budget||{}).cost_risk;
+  const days=n=>n==null?"–":Math.round(n)+" d",pct=n=>n==null?"–":Math.round(n*100)+"%";
+  const nice=s=>String(s).replace(/_/g," ");
+  const card=(title,inner)=>`<div class="orc"><h5>${esc(title)}</h5>${inner}</div>`;
+  const kp=(k,v)=>`<div class="kpi"><small>${esc(k)}</small><b>${v}</b></div>`;
+  let out=[];
+  if(pl&&pl.network){
+    const r=pl.schedule_risk||{},t=pl.time_cost_tradeoff;
+    let h=`<div class="kpis">${kp("Sequential",days(pl.sequential_days))}${kp("With overlap",days(pl.optimized_days))}${kp("P80 (risk)",days(r.p80_days))}${kp(r.target_days?("Chance by "+days(r.target_days)):"Chance of on-time",pct(r.probability_meet_target))}</div>`;
+    h+=`<div class="orpath">${(pl.critical_path||[]).map(n=>`<span class="tag dark">${esc(nice(n))}</span>`).join('<i>→</i>')}</div>`;
+    h+=`<p class="small">Critical path. Overlap saves ${pl.days_saved_by_overlap} days if separate crews can work in parallel. P50 ${days(r.p50_days)}, P90 ${days(r.p90_days)}.${r.target_days?` The chance is for ${days(r.target_days)} (${esc(r.target_basis||"target")}).`:""}${r.probability_meet_plan!=null?` Hitting the ${days(pl.optimized_days)} plan exactly: ${pct(r.probability_meet_plan)} (low by design, the plan is the best case).`:""}</p>`;
+    if(t)h+=`<p class="small"><b>Target ${esc(t.target_months)} months:</b> ${t.target_met?"reachable":"not reachable"} (${days(t.start_days)} → ${days(t.final_days)}), extra cost ${fmtN(t.extra_cost_egp)} EGP. ${esc(t.assumption||"")}</p>`;
+    out.push(card("Schedule: critical path and risk",h));
+  }
+  if(wf&&wf.crew_by_activity){
+    const ca=Object.entries(wf.crew_by_activity).map(([n,v])=>`<tr><td>${esc(nice(n))}</td><td>${v} workers</td></tr>`).join("");
+    out.push(card("Crews: levelling",`<div class="kpis">${kp("Peak crew (earliest start)",wf.peak_before)}${kp("Peak crew (levelled)",wf.peak_after)}${kp("Average crew",wf.average_crew)}</div><table class="brk"><tbody>${ca}</tbody></table>${(wf.crew_cap_tradeoff||[]).length?`<table class="brk"><tbody><tr><td><b>Crew limit</b></td><td><b>Project length</b></td></tr>${wf.crew_cap_tradeoff.map(x=>`<tr><td>${x.crew_cap} workers</td><td>${days(x.project_days)}${x.extra_days>0?` (+${Math.round(x.extra_days)} d)`:""}</td></tr>`).join("")}</tbody></table>`:""}<p class="small">${esc(wf.note||"")}</p>`));
+  }
+  if(mp&&mp.available){
+    const rec=mp.recommended,picks=rec.picks.map(x=>`<tr><td>${esc(nice(x.material))}</td><td>${esc(x.supplier_name||x.supplier_id)} · ${x.delivery_days} d</td></tr>`).join("");
+    let h=`<div class="kpis">${kp("Total (EGP)",fmtN(rec.total_cost_egp))}${kp("Saving vs market",fmtN(mp.saving_vs_market_median_egp))}${kp("Slowest delivery",days(rec.slowest_delivery_days))}</div><table class="brk"><tbody>${picks}</tbody></table>`;
+    if(mp.constraint)h+=`<p class="small">Constraint: ${esc(mp.constraint)}.</p>`;
+    if(mp.consolidation&&!mp.consolidation.error)h+=`<p class="small">With at most ${mp.consolidation.max_suppliers} suppliers: ${fmtN(mp.consolidation.total_cost_egp)} EGP (+${fmtN(mp.consolidation.extra_cost_vs_unconstrained_egp)}).</p>`;
+    if((mp.unsupplied||[]).length)h+=`<p class="small">${esc(mp.unsupplied_note||("No supplier quotes in the data for: "+mp.unsupplied.map(nice).join(", ")))}.</p>`;
+    out.push(card("Suppliers: cheapest plan",h));
+  }
+  if(bg&&bg.cost_p80_egp){
+    out.push(card("Budget: confidence",`<div class="kpis">${kp("Budget is enough",pct(bg.confidence_current_budget))}${kp("Cost P80 (EGP)",fmtN(bg.cost_p80_egp))}${kp("Contingency for P80",fmtN(bg.contingency_for_p80_egp))}</div><p class="small">Now: ${fmtN(bg.contingency_now_egp)} EGP. ${esc(bg.assumption||"")}</p>`));
+  }
+  const repd=(d.report_result&&d.report_result.data)||{},rsFull=repd.roi_simulation_full,rs=rsFull||inv.roi_simulation;
+  if(rs){
+    out.push(card(rsFull?"Return: simulation (full project cost)":"Return: simulation (structure cost only, not the report ROI)",`<div class="kpis">${kp("ROI P10",esc(rs.roi_pct_p10)+"%")}${kp("ROI P50",esc(rs.roi_pct_p50)+"%")}${kp("ROI P90",esc(rs.roi_pct_p90)+"%")}${kp("Chance of loss",pct(rs.probability_of_loss))}</div><p class="small">Break-even sale price: ${fmtN(rs.break_even_sale_price_per_m2_egp)} EGP per m². ${esc(rs.assumption||"")}</p>`));
+  }
+  const po=inv.portfolio_optimization;
+  if(po&&po.available){
+    const rows=po.top_selected.map(x=>`<tr><td>${esc(x.city_area||x.governorate)} · ${esc(x.property_type)}</td><td>${fmtN(x.price_egp)}</td></tr>`).join("");
+    out.push(card("Portfolio: best properties for the budget",`<div class="kpis">${kp("Properties",po.selected_count)}${kp("Spent (EGP)",fmtN(po.total_cost_egp))}${kp("Net income 3 y",fmtN(po.three_year_net_income_egp))}${kp("Gain vs greedy",fmtN(po.gain_vs_greedy_egp))}</div><table class="brk"><tbody>${rows}</tbody></table><p class="small">${esc(po.note||"")}</p>`));
+  }else if(po&&!po.available)out.push(card("Portfolio",`<p class="small">${esc(po.reason||"Not available.")}</p>`));
+  if(!out.length)return"";
+  return `<div class="orsec"><div class="sub">Operations research</div><div class="orgrid">${out.join("")}</div></div>`;
+}
+/* ---------- export ---------- */
+const csvSafe=v=>{if(v==null)return"";let t=String(v);if(typeof v==="string"&&/^[=+\-@\t\r]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};
+function reportCsv(d){
+  const r=d.report_result.data,fc=r.full_cost,bc=r.budget_check,live=r.live_data||{};
+  const rows=[["BuildWise project report"],["Project",(d.summary&&d.summary.project_id)||""],["Date",new Date().toISOString().slice(0,10)],[],
+    ["Final decision",r.decision],["Final ROI %",r.comparison?.final.roi_pct],["Final budget (EGP)",r.comparison?.final.budget_egp],["Original ROI %",r.roi_pct],["Risk",r.risk_level],["Duration (months)",r.duration_months],
+    ["Estimated revenue (EGP)",r.estimated_revenue_egp],["Estimated profit (EGP)",r.estimated_profit_egp],
+    ["Total cost (EGP)",r.total_project_cost_egp??r.total_budget_egp]];
+  if(fc)rows.push([],["Cost breakdown (EGP)"],["Structure",fc.structure_egp],["Finishing",fc.finishing_egp],["Electrical, plumbing, lifts",fc.mep_egp],
+    ["Permits and fees",fc.permits_egp],["Land",fc.land_included?fc.land_egp:"not entered"],["Financing",fc.financing_egp],["Total",fc.total_egp]);
+  if(bc)rows.push([],["Your budget check"],["Your budget (EGP)",bc.client_budget_egp],["Estimated cost (EGP)",bc.estimated_budget_egp],
+    ["Gap (EGP)",bc.gap_egp],["Coverage %",bc.coverage_pct],["Status",bc.status]);
+  if(live.available)rows.push([],["Live data"],["USD to EGP",(live.fx_usd_egp||{}).value],["Inflation % (annual)",(live.inflation_pct||{}).value]);
+  rows.push([],["Warnings"],...(r.warnings||[]).map(w=>[w]),[],["Summary (Arabic)"],...(r.summary_ar||[]).map(l=>[l]),[],[r.disclaimer||""]);
+  return"\ufeff"+rows.map(row=>row.map(csvSafe).join(",")).join("\r\n");
+}
+function downloadCsv(){
+  if(!lastDoc)return;
+  const id=((lastDoc.summary&&lastDoc.summary.project_id)||"report").replace(/[^\w.-]+/g,"_");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([reportCsv(lastDoc)],{type:"text/csv;charset=utf-8"}));
+  a.download=`buildwise-${id}.csv`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$("workflowResult").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  if(b.dataset.act==="print")window.print();else if(b.dataset.act==="csv")downloadCsv();
+});
+const rawHtml=d=>`<details class="raw"><summary>Full response (JSON)</summary><pre>${esc(JSON.stringify(d,null,2))}</pre></details>`;
+
+/* ---------- history ---------- */
+const STATUS_LABEL={completed:"completed",partially_completed:"partial",failed:"failed",running:"running"};
+let savedWorkflows=[];
+function when(iso){
+  const d=new Date(iso);
+  return isNaN(d)?"–":d.toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+function showWorkflow(doc){
+  const box=$("workflowResult"),s=doc.summary||{};
+  box.className="result show";
+  box.innerHTML=`<p class="sum">${esc((s.status||"").replace(/_/g," "))}: ${s.successful_tasks??0}/${s.total_tasks??0} tasks succeeded${s.skipped_tasks?`, ${s.skipped_tasks} skipped`:""}</p>${decisionHtml(doc)}${rawHtml(doc)}`;
+  box.scrollIntoView({block:"nearest"});
+}
+function drawHistory(){
+  const list=$("historyList"),times=$("responseTimes");
+  if(!savedWorkflows.length){
+    list.innerHTML='<p class="empty">No workflows yet. Run one above and it will show up here.</p>';
+    times.innerHTML='<p class="empty">Response times appear after your first workflow.</p>';
+    return;
+  }
+  list.innerHTML='<div class="wf-head"><span>Started</span><span>Project</span><span>Status</span><span>Tasks</span><span>Time</span></div>'+
+    savedWorkflows.slice(0,8).map((d,i)=>{
+      const s=d.summary||{},st=s.status||"running";
+      const dur=s.completed_at?((s.duration_ms||0)/1000).toFixed(1)+" s":"…";
+      const tasks=`${s.successful_tasks??0}/${s.total_tasks??0}`+(s.skipped_tasks?` (${s.skipped_tasks} skipped)`:"");
+      return `<button class="wf" type="button" data-i="${i}" aria-label="Open workflow started ${esc(when(s.started_at))}"><span>${esc(when(s.started_at))}</span><span>${esc(s.project_id||"–")}</span><span><span class="pill ${esc(st)}">${esc(STATUS_LABEL[st]||st)}</span></span><span>${esc(tasks)}</span><span>${esc(dur)}</span></button>`;
+    }).join("");
+  list.querySelectorAll(".wf").forEach(b=>b.addEventListener("click",()=>showWorkflow(savedWorkflows[+b.dataset.i])));
+
+  const agg={};
+  savedWorkflows.forEach(d=>(d.task_results||[]).forEach(r=>{
+    const a=agg[r.task_type]||(agg[r.task_type]={sum:0,n:0,bad:0,runs:0});
+    a.runs++;
+    if(r.status==="success"){a.sum+=r.duration_ms||0;a.n++}
+    else if(r.status==="error")a.bad++;
+  }));
+  const rows=Object.entries(agg).filter(([,a])=>a.n).map(([k,a])=>({k,avg:a.sum/a.n,bad:a.bad,runs:a.runs}));
+  if(!rows.length){times.innerHTML='<p class="empty">No successful tasks yet.</p>';return}
+  const max=Math.max(...rows.map(r=>r.avg),1);
+  times.innerHTML=rows.sort((a,b)=>b.avg-a.avg).map(r=>
+    `<div class="rt"><span>${esc(NAMES[r.k]||r.k)}${r.bad?`<small>${r.bad} of ${r.runs} failed</small>`:""}</span><span class="track" aria-hidden="true"><i style="width:${Math.max(3,r.avg/max*100)}%"></i></span><span>${r.avg>=1000?(r.avg/1000).toFixed(1)+" s":Math.round(r.avg)+" ms"}</span></div>`).join("");
+}
+async function loadHistory(){
+  try{
+    const r=await fetch("/workflows?limit=20",{headers:authHeaders()});
+    if(r.status===401){
+      $("historyList").innerHTML='<p class="empty">Enter the API key above to see saved workflows.</p>';
+      $("responseTimes").innerHTML='<p class="empty">Enter the API key above to see response times.</p>';
+      return;
+    }
+    if(!r.ok)throw Error("HTTP "+r.status);
+    savedWorkflows=await r.json();
+    drawHistory();
+  }catch(e){
+    $("historyList").innerHTML='<p class="empty">Could not load saved workflows. Check that the server is running.</p>';
+  }
+}
+
+/* ---------- workflow ---------- */
+function detailText(d){
+  if(Array.isArray(d))return d.map(x=>(x.loc?x.loc.slice(1).join(".")+": ":"")+(x.msg||"")).join("; ");
+  return typeof d==="string"?d:"Workflow failed.";
+}
+async function runWorkflow(){
+  const btn=$("runButton"),box=$("workflowResult");
+  box.className="result show";
+  let tasks;
+  try{
+    tasks=JSON.parse($("tasks").value);
+    if(!Array.isArray(tasks)||!tasks.length)throw Error("Tasks must be a non-empty list.");
+  }catch(e){
+    box.innerHTML=`<p class="err"><b>Check the tasks JSON.</b> ${esc(e.message)}</p>`;return;
+  }
+  btn.disabled=true;
+  const label=btn.querySelector(".lbl");label.textContent="Running…";
+  box.innerHTML='<p class="err">Running workflow…</p>';
+  try{
+    const r=await fetch("/workflows/run",{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify({project_id:$("projectId").value||null,tasks,include_report:true,...(cbVal()>0?{client_budget_egp:cbVal()}:{}),...(()=>{const c=readCosts();return c.err.length?{}:{cost_assumptions:c.o}})(),...($("useLocation").checked&&picked?{location:{lat:picked.lat,lng:picked.lng,address:picked.address||null}}:{})})});
+    const d=await r.json();
+    if(r.status===401)throw Error("The API key is missing or wrong. Enter it in the API key field next to the Analyze button.");
+    if(!r.ok)throw Error(detailText(d.detail));
+    runCount++;$("workflowCount").textContent=runCount;
+    const s=d.summary||{};
+    box.innerHTML=`<p class="sum">${esc((s.status||"").replace(/_/g," "))}: ${s.successful_tasks}/${s.total_tasks} tasks succeeded${s.skipped_tasks?`, ${s.skipped_tasks} skipped`:""} in ${(s.duration_ms/1000).toFixed(1)} s</p>${decisionHtml(d)}${rawHtml(d)}`;
+    refreshHealth();refreshInsights();
+  }catch(e){
+    box.innerHTML=`<p class="err"><b>Workflow failed.</b> ${esc(e.message)}</p>`;
+  }finally{
+    btn.disabled=false;label.textContent="Run workflow";
+  }
+}
+
+
+/* ---------- location ---------- */
+let picked=null,map=null,marker=null,rings=[],placesLayer=null,lastAnalysis=null,cmp=[null,null];
+const SHAPE={
+  education:'<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>',
+  health:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z" fill="#000" stroke="#fff" stroke-width="1"/></svg>',
+  transport:'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 14.500 14h-13z" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>',
+  retail:'<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.500" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>'
+};
+const CAT_ORDER=["education","health","transport","retail"];
+function dist(m){return m==null?"none found":m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km"}
+function setPoint(lat,lng,address){
+  picked={lat:+lat.toFixed(6),lng:+lng.toFixed(6),address:address||null};
+  $("picked").textContent=(address?address+" - ":"")+"Selected: "+picked.lat+", "+picked.lng;
+  $("analyzeBtn").disabled=false;
+  if(address&&!$("fLocation").value.trim())$("fLocation").value=address;
+  $("useLocation").disabled=false;
+  $("useLocationText").textContent="Send the chosen place to the agents with this workflow";
+  if(!map)return;
+  if(placesLayer)placesLayer.clearLayers();
+  if(marker)marker.setLatLng([lat,lng]);else marker=L.circleMarker([lat,lng],{radius:8,color:"#000",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(map);
+  rings.forEach(r=>r.remove());
+  rings=[1000,3000].map(r=>L.circle([lat,lng],{radius:r,color:"#000",weight:1.5,dashArray:"4 6",fillColor:"#000",fillOpacity:r===1000?.07:.02}).addTo(map));
+}
+function initMap(){
+  if(!window.L){$("map").innerHTML='<div class="maperr">The map could not load. Check your internet connection and reload the page.</div>';return}
+  map=L.map("map",{maxBounds:[[21.5,24.5],[31.9,37.0]],maxBoundsViscosity:1,minZoom:6}).setView([30.0444,31.2357],10);
+  const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Tiles &copy; Esri"});
+  placesLayer=L.layerGroup().addTo(map);
+  let satErrors=0;
+  sat.on("tileerror",()=>{if(++satErrors===3)$("mapMsg").textContent="Satellite images are not loading. Check your internet connection or switch back to Map."});
+  sat.on("tileload",()=>{satErrors=0;$("mapMsg").textContent=""});
+  const setBase=isSat=>{
+    if(isSat){if(map.hasLayer(osm))map.removeLayer(osm);if(!map.hasLayer(sat))sat.addTo(map)}
+    else{if(map.hasLayer(sat))map.removeLayer(sat);if(!map.hasLayer(osm))osm.addTo(map);$("mapMsg").textContent=""}
+    $("baseSat").setAttribute("aria-pressed",String(isSat));
+    $("baseMap").setAttribute("aria-pressed",String(!isSat));
+  };
+  $("baseMap").addEventListener("click",()=>setBase(false));
+  $("baseSat").addEventListener("click",()=>setBase(true));
+  $("togServices").addEventListener("change",e=>{if(e.target.checked)placesLayer.addTo(map);else map.removeLayer(placesLayer)});
+  map.on("click",e=>{setPoint(e.latlng.lat,e.latlng.lng,null)});
+}
+async function searchAddress(ev){
+  ev.preventDefault();
+  const q=$("searchQ").value.trim(),box=$("searchResults");
+  if(q.length<3){box.innerHTML='<li class="empty">Type at least 3 characters.</li>';return}
+  box.innerHTML='<li class="empty">Searching…</li>';
+  try{
+    const r=await fetch("/location/search?q="+encodeURIComponent(q),{headers:authHeaders()});
+    if(r.status===401)throw Error("Enter the API key in the workflow section first.");
+    if(!r.ok){const why=r.headers.get("X-Search-Error");throw Error("The address search did not respond"+(why?" ("+why+")":"")+". Try again, or click the map.")}
+    const list=await r.json();
+    if(!list.length){box.innerHTML='<li class="empty">No place found. Try another spelling or click the map.</li>';return}
+    box.innerHTML=list.map((p,i)=>`<li><button type="button" data-i="${i}">${esc(p.name)}</button></li>`).join("");
+    box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      const p=list[+b.dataset.i];
+      setPoint(p.lat,p.lng,p.name);
+      if(map)map.setView([p.lat,p.lng],14);
+      box.innerHTML="";
+    }));
+  }catch(e){box.innerHTML=`<li class="empty">${esc(e.message)}</li>`}
+}
+function drawPlaces(d){
+  if(!placesLayer)return;
+  placesLayer.clearLayers();
+  const cats=(d.services&&d.services.categories)||{};
+  CAT_ORDER.forEach(k=>{
+    ((cats[k]&&cats[k].places)||[]).forEach(p=>{
+      if(typeof p.lat!=="number"||typeof p.lng!=="number")return;
+      const text=`${esc(cats[k].label)}: ${p.name?esc(p.name):"unnamed"}, ${dist(p.distance_m)}`;
+      L.marker([p.lat,p.lng],{icon:L.divIcon({className:"pin",html:SHAPE[k],iconSize:[16,16]}),title:(p.name||cats[k].label)}).bindPopup(text).addTo(placesLayer);
+    });
+  });
+}
+function renderReport(d){
+  lastAnalysis=d;
+  drawPlaces(d);
+  const sc=d.score,sv=d.services,dv=d.development,loc=d.location;
+  const where=loc.area_name||loc.address||`${loc.lat}, ${loc.lng}`;
+  const when=d.generated_at?new Date(d.generated_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"";
+  let h='<div class="rpt">';
+  // ---- header with score ring ----
+  if(sc){
+    const bandText={strong:"Strong location",moderate:"Moderate location",weak:"Weak location"}[sc.band]||"";
+    const R=56,C=2*Math.PI*R,off=C*(1-Math.max(0,Math.min(100,sc.value))/100);
+    h+=`<div class="rpt-head"><div style="min-width:0;flex:1 1 240px"><div class="eyebrow">Location report</div><h4>${esc(where)}</h4><div class="meta">${when?esc(when)+" · ":""}Indicative score from public map data</div></div>`
+      +`<div class="ringbox"><div class="verdict"><span class="tag dark">${esc(bandText)}</span><span class="meta" style="font-size:12.5px;color:#9a9a9a">Map data: ${esc(sc.coverage||"n/a")}</span></div>`
+      +`<div class="ring" role="img" aria-label="Score ${sc.value} out of ${sc.max}"><svg viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="${R}" fill="none" stroke-width="10"/><circle class="fg" cx="66" cy="66" r="${R}" fill="none" stroke-width="10" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><div class="val"><b>${sc.value}</b><small>out of ${sc.max}</small></div></div></div></div>`;
+    h+='<div class="rpt-card"><h5>Score breakdown</h5>'+sc.components.map(c=>{
+      const pct=c.weight?Math.min(100,c.points/c.weight*100):0;
+      return `<div class="crow"><span class="nm">${esc(c.label)}</span><div class="pbar"><i style="width:${pct.toFixed(0)}%"></i></div><span class="pt"><b>${c.points}</b> <span>/ ${c.weight}</span></span></div>`;
+    }).join("")+'</div>';
+  }else{
+    h+=`<div class="rpt-head"><div><div class="eyebrow">Location report</div><h4>${esc(where)}</h4><div class="meta">No score this time. ${esc(sv.message||"Map data was not available.")}</div></div></div>`;
+  }
+  // ---- services ----
+  if(sv.status==="ok"){
+    h+='<div class="rpt-card"><h5>Nearby services · 3 km</h5><div class="svc-grid">'+CAT_ORDER.map(k=>{
+      const c=sv.categories[k];if(!c)return"";
+      const near=c.nearest.slice(0,3).map(x=>(x.name?esc(x.name)+", ":"")+dist(x.distance_m)).join(" · ");
+      return `<div class="svc"><div class="top"><span>${esc(c.label)}</span><b>${c.count_3km||0}</b></div><div class="sub2">${c.count_3km?`${c.count_1km} within 1 km`:"none found in map data"}</div><div class="meter"><i style="width:${Math.min(100,c.count_1km*25)}%"></i></div><div class="near">${c.nearest.length?"Nearest: "+near:"Nearest: none found"}</div></div>`;
+    }).join("")+'</div>';
+    if(sv.coverage==="poor")h+='<div class="warn" style="margin-top:14px"><b>Map data looks very incomplete here.</b> Only '+sv.total_found+' places found, so the score is probably lower than reality. Treat it with care.</div>';
+    else if(sv.coverage==="limited")h+='<p class="dev-note">Map data looks limited here, so the score may be lower than reality.</p>';
+    h+='</div>';
+  }
+  // ---- development ----
+  h+='<div class="rpt-card"><h5>Development outlook</h5>';
+  if(dv.official.length){
+    h+=dv.official.map(p=>`<div class="dev-item"><div class="t">${esc(p.name)}<small>${p.distance_km} km away${p.status?" · "+esc(p.status):""}${p.source?" · "+(p.source_url?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${esc(p.source)}</a>`:esc(p.source)):""}${p.date?" · "+esc(p.date):""}</small></div><span class="badge official">Official</span></div>`).join("");
+  }
+  if(dv.web.summary){
+    h+=`<div class="dev-item"><div class="t"><b style="font-weight:500">Web mentions</b> <span style="color:#9a9a9a">(AI summary of Google Search)</span><small>${esc(dv.web.summary)}</small><small>From web sources, not officially confirmed. Open the sources to check.</small></div><span class="badge reported">Based on available information</span></div>`;
+    h+='<div class="keys">'+dv.web.items.map(w=>`<span><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.title||w.domain||"source")}</a></span>`).join("")+"</div>";
+  }else if(dv.web.status==="ok"&&dv.web.items.length){
+    h+=dv.web.items.map(w=>`<div class="dev-item"><div class="t"><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.title)}</a><small>${esc(w.snippet)} (${esc(w.domain)})</small></div><span class="badge reported">Based on available information</span></div>`).join("");
+  }
+  if(!dv.official.length&&!(dv.web.items||[]).length){
+    const why=dv.web.status==="not_configured"?" Web search is not set up yet (it needs a Gemini API key).":dv.web.status==="unavailable"?" The web search did not respond.":"";
+    h+=`<div class="dev-item"><div class="t">No development plans found for this area.<small>This does not mean nothing is planned.${esc(why)}</small></div><span class="badge none">No information available</span></div>`;
+  }
+  h+='</div>';
+  // ---- key places ----
+  const kp=d.key_places||[];
+  if(kp.length)h+='<div class="rpt-card"><h5>Distance to key places</h5><table class="kp"><tbody>'+kp.map(k=>`<tr><td>${esc(k.name)}</td><td>${k.distance_km} km</td></tr>`).join("")+'</tbody></table><p class="dev-note">Straight-line distance.</p></div>';
+  // ---- footer ----
+  h+='<div class="rpt-actions"><button class="mini" type="button" id="addCmp">Add to comparison</button></div>';
+  h+=rateHtml("location",d.id);
+  h+=`<p class="rpt-foot">${esc(d.disclaimer)} Sources: ${esc(d.sources.join(", "))}.</p></div>`;
+  $("report").innerHTML=h;
+  $("addCmp").addEventListener("click",()=>addToCompare(d));
+}
+async function analyze(){
+  if(!picked)return;
+  const btn=$("analyzeBtn"),label=btn.querySelector(".lbl");
+  btn.disabled=true;label.textContent="Analyzing…";
+  $("report").innerHTML='<p class="empty">Collecting map data. This can take up to 30 seconds the first time.</p>';
+  try{
+    const r=await fetch("/location/analyze",{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify(picked)});
+    const d=await r.json();
+    if(r.status===401)throw Error("The API key is missing or wrong. Enter it in the workflow section.");
+    if(!r.ok)throw Error(detailText(d.detail));
+    renderReport(d);
+    loadLocHistory();refreshInsights();
+  }catch(e){
+    $("report").innerHTML=`<p class="empty"><b>Could not analyze this place.</b> ${esc(e.message)}</p>`;
+  }finally{btn.disabled=false;label.textContent="Analyze this place"}
+}
+function placeName(d){const l=d.location||{};return l.area_name||l.address||`${l.lat}, ${l.lng}`}
+const TIER_TEXT={official:"Official plan nearby",reported_unverified:"Based on available information",none_found:"No information available"};
+function addToCompare(d){
+  const btn=$("addCmp");
+  if((cmp[0]&&cmp[0].id===d.id)||(cmp[1]&&cmp[1].id===d.id)){if(btn)btn.textContent="Already added";return}
+  let slot;
+  if(!cmp[0]){cmp[0]=d;slot="A"}else if(!cmp[1]){cmp[1]=d;slot="B"}else{cmp[0]=cmp[1];cmp[1]=d;slot="B"}
+  drawCompare();
+  if(btn)btn.textContent="Added as "+slot;
+  $("compare").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function drawCompare(){
+  const box=$("compare"),[a,b]=cmp;
+  if(!a){box.innerHTML='<p class="empty">Run an analysis, then press "Add to comparison". Add a second place to see them side by side.</p>';return}
+  if(!b){box.innerHTML=`<p class="empty">${esc(placeName(a))} is added. Choose another place, analyze it, and add it too.</p><button class="mini" type="button" id="clearCmp">Clear</button>`;$("clearCmp").addEventListener("click",()=>{cmp=[null,null];drawCompare()});return}
+  const val=d=>d.score?d.score.value:null;
+  const cat=(d,k)=>{const c=((d.services||{}).categories||{})[k];return c?(c.count_3km?`${c.count_1km} within 1 km, ${c.count_3km} within 3 km`:"none found"):"n/a"};
+  const rows=[
+    ["Score",d=>val(d)==null?"no score":val(d)+" / 100",true],
+    ["Map data",d=>(d.services||{}).coverage||"n/a"],
+    ["Schools",d=>cat(d,"education")],["Healthcare",d=>cat(d,"health")],["Transport",d=>cat(d,"transport")],["Shops and services",d=>cat(d,"retail")],
+    ["Development",d=>TIER_TEXT[(d.development||{}).tier]||"n/a"],
+    ["Nearest key place",d=>{const k=(d.key_places||[])[0];return k?`${k.name}, ${k.distance_km} km`:"n/a"}]
+  ];
+  const better=val(a)!=null&&val(b)!=null&&val(a)!==val(b)?(val(a)>val(b)?0:1):-1;
+  box.innerHTML='<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th>A: '+esc(placeName(a))+'</th><th>B: '+esc(placeName(b))+'</th></tr></thead><tbody>'+
+    rows.map(([label,fn,score])=>`<tr><th scope="row">${label}</th><td class="${score&&better===0?"win":""}">${esc(fn(a))}</td><td class="${score&&better===1?"win":""}">${esc(fn(b))}</td></tr>`).join("")+
+    '</tbody></table></div><p class="small">A higher score means better nearby services. It is not a verdict on the investment.</p><button class="mini" type="button" id="clearCmp">Clear</button>';
+  $("clearCmp").addEventListener("click",()=>{cmp=[null,null];drawCompare()});
+}
+async function loadLocHistory(){
+  const box=$("locHistory");
+  try{
+    const r=await fetch("/location/history?limit=10",{headers:authHeaders()});
+    if(r.status===401){box.innerHTML='<p class="empty">Enter the API key in the workflow section to see saved analyses.</p>';return}
+    if(!r.ok)throw Error("HTTP "+r.status);
+    const rows=await r.json();
+    if(!rows.length){box.innerHTML='<p class="empty">Analyses you run are saved here.</p>';return}
+    box.innerHTML='<div class="hist">'+rows.map((x,i)=>`<button type="button" data-i="${i}"><span>${esc(x.area_name||x.address||x.lat+", "+x.lng)}<br><small>${esc(when(x.created_at))}</small></span><span class="sc">${x.score==null?"no score":x.score+" / 100"}</span></button>`).join("")+"</div>";
+    box.querySelectorAll("button").forEach(b=>b.addEventListener("click",async()=>{
+      const x=rows[+b.dataset.i];
+      try{
+        const r2=await fetch("/location/history/"+encodeURIComponent(x.id),{headers:authHeaders()});
+        if(!r2.ok)throw Error("HTTP "+r2.status);
+        const d=await r2.json();
+        setPoint(d.location.lat,d.location.lng,d.location.address);
+        if(map)map.setView([d.location.lat,d.location.lng],13);
+        renderReport(d);
+      }catch(e){$("report").innerHTML='<p class="empty">Could not open this saved analysis.</p>'}
+    }));
+  }catch(e){box.innerHTML='<p class="empty">Could not load saved analyses.</p>'}
+}
+$("searchForm").addEventListener("submit",searchAddress);
+$("analyzeBtn").addEventListener("click",analyze);
+initMap();
+loadLocHistory();
+
+/* ---------- wiring ---------- */
+$("runButton").addEventListener("click",runWorkflow);
+$("exampleBtn").addEventListener("click",()=>{
+  $("projectId").value="BW-DEMO-001";
+  $("tasks").value=JSON.stringify([
+    {task_type:"property",payload:{location:"New Cairo, Egypt",project_type:"residential",land_area_m2:600,floors:5}},
+    {task_type:"investment",depends_on:["property"]},
+    {task_type:"planning",depends_on:["property"]},
+    {task_type:"workforce",depends_on:["planning"]},
+    {task_type:"material",depends_on:["planning"]},
+    {task_type:"budget",depends_on:["planning","workforce","material"]},
+    {task_type:"risk",depends_on:["planning","budget"]}
+  ],null,2);
+});
+$("refreshBtn").addEventListener("click",refreshHealth);
+$("interval").addEventListener("change",schedule);
+$("goRun").addEventListener("click",()=>{$("workflow").scrollIntoView();setTimeout(()=>$("projectId").focus({preventScroll:true}),300)});
+addEventListener("resize",()=>{drawLine()});
+try{$("apiKey").value=sessionStorage.getItem("bw_key")||""}catch(e){}
+$("apiKey").addEventListener("change",()=>{loadHistory();loadLive()});
+$("projAnalyze").addEventListener("click",analyzeProject);
+$("fillExample").addEventListener("click",()=>{
+  $("projectId").value="BW-DEMO-001";$("fLocation").value="New Cairo, Egypt";$("fType").value="residential";
+  $("fLand").value=600;$("fFloors").value=5;$("fLandPrice").value=9000000;$("clientBudget").value=30000000;$("formErr").textContent="";
+});
+$("apiKey").addEventListener("input",e=>{try{sessionStorage.setItem("bw_key",e.target.value)}catch(err){}});
+
+
+/* ---------- visit tracking and star rating (feedback used by the admin page) ---------- */
+function trackVisit(){
+  const w=innerWidth,device=w<700?"mobile":w<1100?"tablet":"desktop";
+  let ref=null;try{ref=document.referrer?new URL(document.referrer).hostname:null}catch(e){}
+  try{fetch("/track/visit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({visitor_id:VID,session_id:SID,path:location.pathname,referrer:ref,device})}).catch(()=>{})}catch(e){}
+}
+
+/* ----- rating widget (appears under project and place reports) ----- */
+function rateHtml(type,id){
+  if(!id)return"";
+  return `<div class="ixrate noprint" data-type="${esc(type)}" data-id="${esc(id)}"><div>How useful was this report? <span class="st" role="group" aria-label="Rate from 1 to 5 stars">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} star${i>1?"s":""}">★</button>`).join("")}</span></div><div class="rf" hidden><textarea maxlength="500" placeholder="Optional comment (what should be better?)"></textarea><button class="mini" type="button" data-send style="margin:0">Send rating</button> <span class="small" data-msg></span></div></div>`;
+}
+document.addEventListener("click",async e=>{
+  const star=e.target.closest(".ixrate [data-star]"),send=e.target.closest(".ixrate [data-send]");
+  if(star){
+    const box=star.closest(".ixrate"),n=+star.dataset.star;box.dataset.stars=n;
+    box.querySelectorAll("[data-star]").forEach(b=>b.classList.toggle("on",+b.dataset.star<=n));
+    box.querySelector(".rf").hidden=false;
+  }else if(send){
+    const box=send.closest(".ixrate"),msg=box.querySelector("[data-msg]");
+    send.disabled=true;msg.textContent="Sending…";
+    try{
+      const r=await fetch("/ratings",{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),
+        body:JSON.stringify({target_type:box.dataset.type,target_id:box.dataset.id,stars:+box.dataset.stars,comment:box.querySelector("textarea").value.trim()||null})});
+      if(r.status===401)throw Error("The API key is missing or wrong.");
+      if(!r.ok)throw Error("Could not save ("+r.status+").");
+      box.innerHTML='<span class="done">Thank you. Your rating was saved.</span>';
+    }catch(err){msg.textContent=err.message;send.disabled=false}
+  }
+});
+
+
+const tabs=[...document.querySelectorAll(".tabs a")];
+const refreshInsights=()=>{if(window.loadInsights&&$("insights"))loadInsights()};
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.classList.toggle("active",t.getAttribute("href")==="#"+e.target.id))});
+},{rootMargin:"-35% 0px -55% 0px"});
+["overview","analytics","agents","location","workflow","build"].forEach(id=>io.observe($(id)));
+
+drawLine();drawDonut();refreshHealth();schedule();trackVisit();
+/* The Insights tab exists only for the admin: the server answers 200 to /analytics/check on its own computer
+   or when the admin key is known to this browser; anyone else gets 403 and nothing is added to the page. */
+async function enableAdminInsights(){
+  try{
+    const ok=await fetch("/analytics/check",{headers:authHeaders()});
+    if(!ok.ok)return;
+    const page=new DOMParser().parseFromString(await (await fetch("/admin/")).text(),"text/html");
+    const sec=page.getElementById("insights");if(!sec)return;
+    sec.style.marginTop="";$("agents").before(document.importNode(sec,true));
+    const tab=document.createElement("a");tab.href="#insights";tab.textContent="Insights";
+    document.querySelector('.tabs a[href="#analytics"]').after(tab);tabs.splice(2,0,tab);io.observe($("insights"));
+    window.onAdminDenied=()=>{$("insights").remove();tab.remove()};
+    await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="/dashboard/insights.js";sc.onload=res;sc.onerror=rej;document.body.appendChild(sc)});
+    loadInsights();
+  }catch(e){}
+}
+enableAdminInsights();
+fetch("/config").then(r=>r.json()).then(c=>{if(c.api_key_required)$("keyBox").hidden=false}).catch(()=>{});
+</script>
+</body>
+</html>

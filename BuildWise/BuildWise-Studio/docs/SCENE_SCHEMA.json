@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buildwise3d.engine/schemas/scene-v1.json",
+  "title": "BuildWiseSceneV1",
+  "description": "Portable architectural 3D scene interchange contract between the WebGL editor, REST backend, and Blender Cycles rendering worker.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "engine",
+    "units",
+    "projectId",
+    "projectName",
+    "rooms",
+    "walls",
+    "columns",
+    "objects",
+    "lighting",
+    "camera",
+    "renderSettings"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "engine": { "const": "BuildWise3DEngine" },
+    "units": { "const": "meters" },
+    "projectId": { "type": "string" },
+    "projectName": { "type": "string" },
+    "description": { "type": "string" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "centerX", "centerZ", "length", "width", "wallHeight", "wallThickness", "floorMaterial", "ceilingMaterial"]
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "end", "height", "thickness", "material", "openings"]
+      }
+    },
+    "columns": { "type": "array" },
+    "objects": { "type": "array" },
+    "lighting": {
+      "type": "object",
+      "required": ["preset", "sunAzimuth", "sunElevation", "sunIntensity", "exposure", "whiteBalance", "interiorLights"]
+    },
+    "camera": {
+      "type": "object",
+      "required": ["position", "target", "focalLength"]
+    },
+    "renderSettings": {
+      "type": "object",
+      "required": ["width", "height", "samples", "denoiser", "colorManagement", "look"]
+    }
+  }
+}
